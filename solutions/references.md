@@ -19,3 +19,33 @@ Sources — D 22–24, 29, 53 · C 4–6 · X 10–11 · Y 9, 12
 Compare the last usable moment to the first second of the continuation. Record left/right, foreground/background, intervening furniture, hands, eyelines, door states, hair and changes such as spilled material. Correct the start description to match the observed pose. Use the setup view for geometry and make each new shot explicit. Open from a different angle or on the listener. Compare the cut at normal speed with the sound muted before accepting it.
 
 Sources — D 21–22, 25–33, 46 · A 8–11 · B 11 · T 3, 8 · Y 9–10
+
+## Old outfit returns
+
+Find the first frame of the wrong garment. Is it already there before the person moves, or does it appear when the view changes? Compare every visible cuff, strap, collar and shoe in the face still, setup, outfit image and room master. A correct flat lay cannot cancel a full old costume in the attached reverse.
+
+For an apron that reappears after a time jump, inspect the empty room for a figure at the counter. If present, follow repair/room. If the face view includes the old apron, prepare a corrected full view at the right stage. Keep one face source and the new clothes-only overhead lay. Repeat the exact material, cut and color in each visible shot. Record the reason for the change. Check the shoulder in the close-up, sleeves in the insert and feet at the exit.
+
+For a continuous moment preserve the old garment until the approved change actually happens. Replacing it early creates the opposite error. If the sleeve gained a stain during the action, carry the observed mark forward along with the garment description.
+
+Sources — D 16–17, 21–22, 28–34, 48–55 · X 7–10 · Y 8–10
+
+## Return to a contaminated room
+
+Compare fixed landmarks first. If the door, counter and window have changed places, locate the first reviewed wide of that room. Do not keep inheriting later approximations. Check whether a reverse was ever seen. If the new composition exposes an unknown wall, flag the gap and plan a compatible view from known geometry.
+
+For a later visit, regenerate an empty full-size plate from the approved master. Remove former occupants, their shadows, reflections, temporary accessories and any object state that no longer applies. Keep permanent furniture, worn edges and scale. Zoom into newly exposed surfaces. A missing chair leg, second doorway or reflection of the former actor can survive a convincing first impression. Match lighting on unchanged surfaces. Avoid copying a low-frequency silhouette back into the cleaned area.
+
+Reintroduce today's cast, approved clothes and required props through their own assets. Check a side-by-side with the first scene for architectural identity. Compare the time and weather separately. If location identity still fails, withhold the room. For an immediate continuation retain people in the setup and use strategy/linked instead.
+
+Sources — D 16, 21–24, 35–40, 48–55 · X 8–11 · Y 2–12
+
+## Stage or complexion changes
+
+Place two sharp views of the same person at similar scale side by side. Check bone structure, apparent age, build, hairline, makeup, distinctive marks and the approved body stage before comparing brightness. A physically different stage needs the correct approved source. Avoid disguising it with a grade.
+
+If the identity matches, compare a cheek, the white of the eye, a neutral surface and clothing. A red face against a stable neutral wall suggests a local tint issue. A cast across all four suggests a broader balance shift. Compare light direction and sky before changing color. If a package of new assets, camera positions and lighting choices fixed a previous attempt, the case does not tell you which individual change worked.
+
+Check the corrected reference at full size and in motion beside the previous shot. Use strategy/frame-match for identical compositions, strategy/grade for the actual timeline. If the mark or age change belongs to the story, record its onset and preserve it across angles until its scripted end.
+
+Sources — D 21–24, 31–34, 53–55 · C 4–6 · X 9–11 · Y 8–12

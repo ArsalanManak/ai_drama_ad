@@ -2,10 +2,9 @@
 from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
-import json
 from pathlib import Path
 
-from . import checkpoint, media, memory
+from . import checkpoint, media
 from .plan import number, plan, require, string
 from .prompt import compile_prompt
 
@@ -131,10 +130,6 @@ def reserve(project, state, run, event):
     job = {"clip": key, "phase": "reserved", "reserved": quote, "shots": target,
            "authorization": string(event["authorization"], "authorization reference"),
            "card": card, "package": compiled}
-    if "context" in event:
-        require(isinstance(event["context"], dict) and len(json.dumps(event["context"],
-                ensure_ascii=False)) <= 12000, "Expected a bounded context pack")
-        job["context"] = event["context"]
     run["jobs"][request] = job
     item.update(status="running", job=request, reserved=quote,
                 borrowed={source: state[source]["take"] for source, _ in row["needs"]})
@@ -285,9 +280,7 @@ def apply(previous, event):
 
 
 def load(path, project):
-    if isinstance(path, Path):
-        return checkpoint.restore(path.with_name("runs.sqlite"), project)
-    return path.restore(project)
+    return checkpoint.restore(path, project)
 
 
 def advance(path, project, revision, event):
@@ -297,10 +290,7 @@ def advance(path, project, revision, event):
         require(row["revision"] + 1 == revision, "Stale checkpoint revision")
         previous = row["payload"]
     payload, result = apply(previous, event)
-    if isinstance(path, Path):
-        receipt = checkpoint.save(path.with_name("runs.sqlite"), project, payload, revision)
-    else:
-        receipt = path.save(project, payload, revision)
+    receipt = checkpoint.save(path, project, payload, revision)
     return dict(receipt, event=payload["event"], credits_committed=payload["credits"],
                 over_budget=payload["credits"] > payload["project"]["credit_budget"], result=result)
 
@@ -331,32 +321,3 @@ def status(row, *, audit=False):
             "reserved": payload["credits"] - spent,
             "available": project["credit_budget"] - payload["credits"],
             "media_problems": issues if audit else None}
-
-
-def link_experience(path, entry):
-    """Copy observed facts from a settled request, leaving interpretation to the operator."""
-    if "request" not in entry:
-        return entry
-    payload = load(path, entry["project"])["payload"]
-    job = payload["production"]["jobs"][entry["request"]]
-    require(job["phase"] in ("accepted", "rejected", "failed", "cancelled"), "Unfinished job")
-    require(not any(r.get("request") == entry["request"] and r["project"] == entry["project"]
-                    for r in memory.history(path, project=entry["project"])),
-            "Job outcome already recorded")
-    record = dict(entry)
-    details = {"clip": job["clip"], "model": payload["project"]["model"]["name"],
-               "credits": job["charged"]}
-    if "take" in job:
-        details.update(take=job["take"], media_sha256=job["media"]["sha256"],
-                       findings=job["report"]["findings"])
-    if "context" in job:
-        sources = job["context"].get("sources", [])
-        versions = {(s["id"], s.get("version")) for s in sources}
-        for hit in entry.get("retrieval", []):
-            require(hit["verdict"] == "missing" or (hit["id"], hit["version"]) in versions,
-                    "Retrieval feedback references a source outside the saved context")
-        details["context_chars"] = len(json.dumps(job["context"], ensure_ascii=False))
-    for field, value in details.items():
-        require(field not in record or record[field] == value, f"Mismatched job {field}")
-        record[field] = value
-    return record

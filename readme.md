@@ -26,7 +26,21 @@ python -m drama.pilot --keep private/demo-rehearsal
 | --- | --- |
 | Direct an agent | [Agent instructions](AGENTS.md) · [Producer decisions](docs/decisions.md) · [Source audit](docs/evidence.md) |
 | Prepare a brief and director cards | [Input formats and checkpoints](docs/inputs.md) |
-| Review, repair, export and learn from takes | [Production workflow](docs/production.md) |
-| Set up PostgreSQL, pgvector, MCP and backups | [Local setup](docs/local.md) |
+| Review, repair and export | [Production workflow](docs/production.md) |
+| Look up a technique or fix | [Strategies](routing/strategy.json) · [Repairs](routing/repair.json) |
+| Add a rule or preference on request | [Manual updates](skills/update/SKILL.md) · [Preferences](preferences/README.md) |
 
-Use `python -m drama --help` for commands and `python -m drama routes` for the topic index. Keep client files, media, credentials and production history outside Git. Cloud access requires explicit authorization.
+Use one route at a time. The detailed procedures include examples, checks and references to the producer’s private PDFs. The [source map](docs/evidence.md) explains optional local page lookup.
+
+```sh
+python -m drama routes
+python -m drama guide production/continuity
+python -m drama guide strategy/frame-match
+python -m drama guide repair/wardrobe
+```
+
+## What stays local
+
+The planner needs only Python’s standard library. Production state lives in numbered JSON files under `private/<owner>/<project>/`. Keep media, scripts, PDFs, credentials and client notes out of Git. Back up the private folder and any linked assets separately. An agent changes shared guidance through a reviewed Git change when you ask.
+
+**Upgrading an older checkout** — Back up any old data first. This version does not import or delete historical databases. To inspect old records, use the previous version at `dc1595e` in a separate checkout with its original setup. Finish active jobs there before starting a fresh project here.

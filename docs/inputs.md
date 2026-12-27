@@ -31,7 +31,7 @@ python -m drama restore demo spare-key
 python -m drama restore demo spare-key --revision 1
 ```
 
-Use a fresh project ID for a new script version, including pronunciation changes. Increment the revision by one per save. Restore prints the latest or requested revision. Resume with `payload.project` and `payload.state` after reconciling active jobs. File mode stores this example in `private/demo/runs.sqlite`. [Configured PostgreSQL](local.md) stores revisions in the database.
+Use a fresh project ID for a new script version, including pronunciation changes. Increment the revision by one per save. Restore prints the latest or requested revision. Resume with `payload.project` and `payload.state` after reconciling active jobs. The first file is `private/demo/spare-key/00000001.json`. Keep all numbered files together. Use simple letters, digits, dots, hyphens and underscores for profile and project IDs, starting with a letter or digit.
 
 - Record each borrowed source by take ID, for example `"borrowed": {"1.1": "demo-a"}` on started clip 1.2. Keep frame hashes and asset IDs in the private register.
 - Preserve repair entries in order. If the project specifies `credit_budget`, enter nonnegative `credits` on every listed clip and repair. Use the original charge or reservation on the clip and incremental amounts on repairs. Raw saves reject over-budget totals.

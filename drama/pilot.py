@@ -31,7 +31,7 @@ def rehearsal(folder):
     folder.mkdir(mode=0o700, parents=True)
     project, first, linked = fixture()
     film = "rehearsal"
-    path = folder / "experiences.jsonl"
+    path = folder
     source = str(folder / "pattern.mp4")
     media.run("ffmpeg", "-v", "error", "-n", "-f", "lavfi", "-i", "testsrc2=s=90x160:r=20:d=8",
               "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo:d=8", "-c:v", "mpeg4", "-c:a", "aac", source)

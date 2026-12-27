@@ -1,0 +1,6 @@
+{
+  "update": "skills/update/SKILL.md",
+  "preferences": "preferences/README.md",
+  "decisions": "docs/decisions.md",
+  "sources": "docs/evidence.md"
+}

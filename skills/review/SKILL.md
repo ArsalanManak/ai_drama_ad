@@ -28,3 +28,25 @@ If a provider refuses material, respect its decision, record the reason and requ
 Use `python -m drama evaluate` for local evidence. Verify the reported boundaries and speech by eye and ear. Leave unchecked items open. See [Render checks](../../docs/production.md#inspect-a-render).
 
 Sources — D 6, 27–32, 39, 45–48, 56–58 · A 20, 29, 38–41 · B 28, 30 · Y 7–8, 15–16
+
+## Triage before using another attempt
+
+Record the earliest bad second and the last frame before it. Separate what was observed from what you suspect caused it. If the face, pose and light all changed between attempts, record the combined result. Do not claim that a lens change alone fixed the problem.
+
+| Observation | Investigate first | Release condition |
+| --- | --- | --- |
+| The actor appears older after a cut | Compare the approved stage and competing references | Face and build match at similar scale |
+| An old shirt returns only on a reverse | Inspect the reverse plate and reflections | Correct layer visible on both sides |
+| A quiet word seems repeated | Listen at the timestamp and inspect the waveform | Human confirms the actual delivery |
+| A new angle appears after the line | Mark last clean action and sound | Trim preserves the required event and margins |
+| Window changes walls | Compare landmarks, shadows and the first master | Verified geography before new borrowing |
+
+### Example repair ledger
+
+The original take has a correct first shot and a duplicate key in the second. Mark shot 2 and preserve the original in full. Inspect the setup for a stale copy. Request the corrected shot only. If the first replacement fixes the duplicate but puts the key in the wrong hand, keep the issue open. The next targeted repair uses the second and final attempt for this clip. A different defect does not restart the budget.
+
+Compare the splice with both neighbors. Confirm that contact happens once, speech is unbroken, level and texture match and the accepted end state still supports the next part. At the cap, identify the best available take, its usable range, the visible limitation and any blocked dependency. Record who accepted any remaining risk. A retained take with disclosed defects still needs the applicable producer approval.
+
+Use strategy/inspection for a timed viewing pass, repair/speech for transcript doubts and repair/light for still matching. Report the selected take, findings, excluded attempts, spend and remaining decisions.
+
+Sources — D 27–32, 45–56 · X 5–12 · Y 7–16 · producer decisions

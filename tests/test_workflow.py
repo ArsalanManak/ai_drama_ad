@@ -1,12 +1,10 @@
-import os
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
-from uuid import uuid4
 
-from drama import checkpoint, delivery, insights, learning, local, media, memory, pilot, production
+from drama import checkpoint, delivery, media, pilot, production
 from drama.routing import ROOT, read_json
 
 
@@ -16,7 +14,6 @@ class ManagedRun(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.file = Path(temp.name) / "frame.png"
         self.file.write_bytes(b"fixture")
-        self.path = Path(temp.name) / "experiences.jsonl"
         self.project, self.card, self.linked = pilot.fixture()
         self.data, _ = production.apply(None, dict(action="begin", project=self.project))
         for ref in self.card["images"]:
@@ -142,7 +139,7 @@ class ManagedRun(unittest.TestCase):
 
 class Rehearsal(unittest.TestCase):
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "requires FFmpeg")
-    def test_rehearsal_and_linked_evidence(self):
+    def test_rehearsal_and_json_resume(self):
         with TemporaryDirectory() as folder:
             root = Path(folder) / "fixture"
             result = pilot.rehearsal(root)
@@ -151,68 +148,13 @@ class Rehearsal(unittest.TestCase):
             self.assertEqual(result["manifest"]["clips"][1]["unused"], ["b"])
             captions = (root / "output/captions.srt").read_text(encoding="utf-8")
             self.assertIn("00:00:08,000 --> 00:00:10,000\nYou never stopped looking.", captions)
-            path = root / "experiences.jsonl"
-            record = production.link_experience(path, dict(project="rehearsal", request="fix"))
-            self.assertEqual(record["credits"], 1)
-            self.assertEqual(record["take"], "c")
-            memory.record(path, dict(read_json(ROOT / "examples/experience.json"), **record))
-            with self.assertRaisesRegex(ValueError, "already recorded"):
-                production.link_experience(path, dict(project="rehearsal", request="fix"))
-            row = production.load(path, "rehearsal")
+            row = production.load(root, "rehearsal")
+            self.assertEqual(row["revision"], 16)
+            self.assertEqual(row["payload"]["production"]["jobs"]["fix"]["charged"], 1)
+            self.assertEqual(checkpoint.restore(root, "rehearsal", 1)["payload"]["state"], {})
             edit = read_json(root / "edit.json")
             edit["clips"]["1.2"]["take"] = "b"
             with self.assertRaisesRegex(ValueError, "stale take"):
                 delivery.timeline(row, edit)
             self.assertEqual(media.compare_frames(root / "reference.png", root / "reference.png")
                              ["mean_absolute_difference"], 0)
-            if os.getenv("DRAMA_TEST_POSTGRES") == "1":
-                with local.store("trial_" + uuid4().hex, postgres=True) as pg:
-                    self.assertEqual(pg.import_files(path)["revisions"], 16)
-                    self.assertEqual(production.load(pg, "rehearsal"), row)
-                    self.assertEqual(pg.graph("rehearsal", "1.2")[0]["take"], "a")
-
-
-class Reflection(unittest.TestCase):
-    def setUp(self):
-        temp = TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.path = Path(temp.name) / "journal.jsonl"
-        self.scope = (self.path, "spare-key", "demo")
-        self.cases = read_json(ROOT / "examples/regression.json")
-        self.entry = dict(read_json(ROOT / "examples/experience.json"), human="approved",
-                          problem="identity", feedback="looks right", result="worked",
-                          attempt="Restore the checked face", credits=2, tokens=100, scene="shop",
-                          evaluation={"flagged": True, "human": "clear"}, changes=["light", "angle"])
-        memory.record(self.path, self.entry)
-        self.decision = dict(project="spare-key", model="demo", problem="identity",
-                             attempt=self.entry["attempt"], reviewer="fixture", reason="demo",
-                             route="repair/identity", decision="approve", regression="fixture passed",
-                             evidence_version=learning.candidates(*self.scope, "identity")[0]["evidence_version"])
-
-    def test_routes_and_proposal_withdrawal(self):
-        version = learning.decide(self.path, self.decision)["version"]
-        draft = insights.proposal(*self.scope, version, self.cases)
-        self.assertTrue(draft["replay"]["passed"])
-        with self.assertRaisesRegex(ValueError, "targeted"):
-            insights.proposal(*self.scope, version, self.cases[1:])
-        learning.decide(self.path, dict(self.decision, decision="revoke"))
-        with self.assertRaisesRegex(ValueError, "active"):
-            insights.proposal(*self.scope, version, self.cases)
-
-    def test_contradictions_and_calibration(self):
-        memory.record(self.path, dict(self.entry, id="second", result="failed", human="rejected",
-                    evaluation={"flagged": False, "human": "defect"}))
-        report = insights.reflect(*self.scope, "identity")
-        self.assertIn("pop-up", report["next"])
-        self.assertIn("second", report["multiple_changes"])
-        stats = insights.benchmark(*self.scope)["unlabeled"]
-        self.assertEqual(stats["misses"], 1)
-        self.assertEqual(stats["false_alarms"], 1)
-        self.assertEqual(stats["agreement"], 0)
-        self.assertEqual(stats["credits_per_approved_scene"], 4)
-
-    def test_unknown_defect_and_missing_observations(self):
-        self.assertIn("learning/discover", insights.reflect(*self.scope, "new")["next"])
-        self.assertIsNone(insights.measure([])["first_pass_rate"])
-        with self.assertRaises(ValueError):
-            insights.replay(*self.scope, [dict(query="repair/identity", expected="repair/identity")])

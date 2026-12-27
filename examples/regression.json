@@ -1,6 +1,0 @@
-[
-  {"query":"identity OR complexion OR age", "expected":"repair/identity"},
-  {"query":"glare OR pack OR oversized", "expected":"repair/product"},
-  {"query":"caption OR flicker OR recognizer", "expected":"repair/captions"},
-  {"query":"repeats OR transcript OR pronunciation", "expected":"repair/speech"}
-]

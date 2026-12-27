@@ -2,10 +2,17 @@
   "identity": "solutions/references.md#Face or age drift",
   "light": "solutions/references.md#Regenerated still is brighter",
   "blocking": "solutions/references.md#Positions jump",
+  "wardrobe": "solutions/references.md#Old outfit returns",
+  "room": "solutions/references.md#Return to a contaminated room",
+  "stage": "solutions/references.md#Stage or complexion changes",
   "product": "solutions/staging.md#Pack changes size or duplicates",
   "hands": "solutions/staging.md#Object changes hands",
   "drawing": "solutions/staging.md#Fine detail fails",
+  "door": "solutions/staging.md#Door or obstacle changes state",
+  "weather": "solutions/staging.md#Weather or time contradicts the scene",
   "tail": "solutions/timing.md#Unplanned final shot",
   "speech": "solutions/timing.md#Suspect transcript",
-  "captions": "solutions/timing.md#Captions flicker or drift"
+  "captions": "solutions/timing.md#Captions flicker or drift",
+  "voice": "solutions/timing.md#Voice or perspective changes",
+  "motion": "solutions/timing.md#Movement freezes or slows"
 }
