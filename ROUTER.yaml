@@ -1,5 +1,6 @@
 {
   "production": "routing/production.json",
+  "strategy": "routing/strategy.json",
   "repair": "routing/repair.json",
-  "learning": "routing/learning.json"
+  "workflow": "routing/workflow.json"
 }

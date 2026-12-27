@@ -25,3 +25,23 @@ Never wait merely because a scene number follows another. At a same-day location
 - Copy the actual end state including poses, hands, props and light. Start the next shot from another angle or person. Carry stable wardrobe, set, lighting, color and voice wording verbatim. Capture changes by visible action.
 
 Sources — D 3–6, 10–11, 16–25, 27–40 · T 3 · X 3–10 · Y 2–12 · producer decisions
+
+## Make a part-to-part handoff
+
+Save the observed state immediately after selecting the usable interval. Use the actual take and time for every borrowed frame. Attach a short purpose statement to each image so the next agent knows what can safely be copied.
+
+| Item | Observed at the cut | Consequence |
+| --- | --- | --- |
+| Layout | Green bench below east window, Jo to its left | Reuse the checked layout while accurate |
+| Face | Last frame motion-blurred, earlier clean single from the same stage | Borrow identity from the clean single |
+| Key | Right hand closed around the key | Preserve ownership until contact with the bench |
+| Sleeve | Clean at the end of the conversation | Use the approved flat lay until the later splash |
+| Exit | Wide from the counter | Start the response from the doorway |
+
+An attachment can be sharp and still be wrong. If the face view shows the previous costume, compare what the new composition will expose. Select a coherent full frame or regenerate the correct view before using it. If a setup includes the old position of a key, update that setup or explicitly separate its geography role from the current object state. Do not send contradictory visible evidence.
+
+For each destination declare the required output. An empty room can support a future visit. A corrected face can support the same stage. A moving setup can support the next physical action. Mark these ready separately after inspection. A speaking error can leave the room usable. An attractive but incorrect doorway cannot establish that room.
+
+Use strategy/dependencies to schedule the example, strategy/assets to audit the register, strategy/linked to choose the opening and strategy/frame-match to correct a still. For old clothing in a new visit use repair/room and repair/wardrobe. After a replacement, revisit every downstream card that cites the superseded take. Preserve the history and obtain fresh approval for a replaced opener.
+
+Sources — D 21–39 · X 7–11 · Y 2–12 · producer decisions

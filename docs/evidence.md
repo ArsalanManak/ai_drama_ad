@@ -11,6 +11,7 @@ Page numbers refer to the supplied PDFs, counted from page one. The originals re
 | T • Prompt Template Pack | 8 | 1–2 fields and model example, 3 handoff, 4–6 coverage, speech and assets, 7–8 illustrative prompt and checks |
 | X • First case report | 13 | 1–4 tools and method, 5–7 take ledger, 7–11 problems, 11–13 open items, captions and audio |
 | Y • Second case report | 16 | 1–7 decision diagram, dependencies and comparisons, 7–12 repairs, 13–15 prompt and checks, 15–16 unresolved defects |
+| P • Planning discussion | 159 | Architecture proposals, including context management and review on 146–159. The producer subsequently chose local files and manual Git updates. |
 
 ## How to read the reports
 
@@ -24,7 +25,27 @@ X and Y describe the same nine-scene production. Their scene counts add to 22 cl
 
 Treat film examples, editing ranges and color associations as proposals. The cited works in the bibliographies were not independently audited. Historical tool names, costs and limits are observations from those projects. Recheck capabilities for each new production. A one-off success does not establish a universal rule.
 
+## Find the relevant procedure
 
-## Software verification
+| Question | Route | Starting pages |
+| --- | --- | --- |
+| Where does the audience learn something? | strategy/reveal, strategy/acting | A 3–8, B 3–5, 21–25 |
+| Which side should the camera be on? | strategy/axis, strategy/camera | A 8–13, B 6–11, 26 |
+| Can these jobs overlap? | strategy/dependencies | D 25–39, Y 1–7 |
+| What exactly goes in the next attachment set? | strategy/assets, strategy/linked | D 16–22, 25–34, T 3, 5–8 |
+| How do I repair a borrowed view? | strategy/frame-match, repair/room | D 22–24, X 8–11, Y 8–12 |
+| Will the speech and reveal fit? | strategy/timing, strategy/product | D 9–15, 18–20, T 4–8 |
+| What changes across the story or cut? | strategy/palette, strategy/grade | C 1–6, A 14–18, B 12–16 |
+| How should I inspect and finish a repair? | strategy/inspection, strategy/sound, strategy/captions | D 45–48, X 12–13, Y 13–16 |
+| How can we keep an approved fix? | workflow/update | P 146–159 and the producer’s later simplification decision |
 
-The architecture discussion on pages 146–159 motivates the observed world, explicit counterexamples, outcome benchmarks, evaluation checks and gated route changes. The [managed rehearsal](production.md) uses invented fixtures and simulated receipts to exercise those mechanics. No real producer verdict, visual quality score or production cost is inferred from the test.
+## Private source lookup
+
+The guides are operational adaptations. For full text, diagrams and original examples, use your PDF viewer with the page counts above. Optionally place copies under `private/sources/` named by ID, for example `D.pdf`, `A.pdf` and `P.pdf`. This folder is ignored by Git. With Poppler’s pdftotext on PATH, run the following from the repository root.
+
+```sh
+python -m drama source D 23 24
+python -m drama source C 5
+```
+
+Both endpoints are inclusive. Output stays in your terminal. Use the original viewer for layout, diagrams and scanned pages. A checkout contains no original PDFs. Treat the old planning discussion as historical context. The rehearsal uses invented fixtures and simulated receipts.

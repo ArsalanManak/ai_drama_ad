@@ -16,3 +16,18 @@ Run the color pass. Inspect the exported file with sound, muted, then audio alon
 Deliver one ordered list of clip IDs, selected takes, usable times, trims and ignored takes. Call out choices made for unspecified details, unresolved defects, items to review by ear or eye, total spend if known and the next dependency if unfinished.
 
 Sources — D 13–15, 47–48, 58 · A 19–24, 34, 40–41 · B 17, 19–20, 26, 30–32 · C 5–6 · X 12–13
+
+## Assemble in passes
+
+1. **Story pass.** Place the selected actions and spoken lines in order. Confirm every required visual appears and no line repeats across handles. Mark where the audience understands the turn. Keep an edit decision list of source take, in, out, purpose and timeline position.
+2. **Continuity pass.** Match the point in the motion across each cut. When a hand passes an object, identify the last frame held by the giver and the first frame controlled by the receiver. Remove repeated movement without hiding the transfer. Preserve the original take and keep these trims on the edit timeline.
+3. **Sound pass.** Listen to the speech across cuts without music. Check location perspective and whether a repair changed room tone, accent or level. Rebuild long ambience in post. Use strategy/sound for the cue list, layer choices and listening checks.
+4. **Picture pass.** Match the room and skin against the approved hero. Check the narrative color progression, product label and all repaired intervals. Use strategy/grade for the order of corrections. Verify the new framing independently for each requested output.
+5. **Text pass.** Time captions against the conformed sound. Keep original spelling and inspect line breaks, style, contrast, cuts, protected areas and collisions with the action. Use strategy/captions for converting source time to timeline time.
+6. **Export pass.** Reopen the encoded file. Check the first playable frame, last sound, actual duration, stream dimensions and each repair. Watch all the way through once without interruption. Repeat on a destination device. Record any check you could not perform.
+
+### Handoff example
+
+For a fictional eight-second source trimmed from 0.40 to 7.70, report 7.30 seconds of usable material. State which take supplied the repaired interval, where the original remains, which references still apply and what needs an ear check. If the first two sources contribute 7.30 and 6.50 seconds with a straight cut, the review timeline runs 13.80 seconds. Recalculate when transitions overlap. Label the review export and requested delivery master distinctly.
+
+Sources — D 46–48 · A 19–24, 40–41 · B 17, 19–20, 26 · X 12–13 · Y 13–16

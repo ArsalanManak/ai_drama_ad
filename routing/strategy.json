@@ -1,0 +1,17 @@
+{
+  "reveal": "strategies/story.md#Plan the reveal",
+  "acting": "strategies/story.md#Direct a performance",
+  "axis": "strategies/story.md#Maintain an axis",
+  "camera": "strategies/story.md#Choose a camera behavior",
+  "dependencies": "strategies/continuity.md#Decide which jobs can overlap",
+  "assets": "strategies/continuity.md#Build a reference register",
+  "linked": "strategies/continuity.md#Handoff a linked part",
+  "frame-match": "strategies/continuity.md#Match a regenerated frame",
+  "timing": "strategies/coverage.md#Budget speech and action",
+  "product": "strategies/coverage.md#Stage a product demonstration",
+  "palette": "strategies/color.md#Translate a story into a palette",
+  "grade": "strategies/color.md#Match a scene and verify the grade",
+  "inspection": "strategies/post.md#Inspect cuts and motion",
+  "sound": "strategies/post.md#Build sound around dialogue",
+  "captions": "strategies/post.md#Time captions after picture lock"
+}

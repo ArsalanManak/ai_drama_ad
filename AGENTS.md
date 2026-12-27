@@ -16,16 +16,14 @@ You direct the project. The repository provides the workflow, reference material
 
 Run `python -m drama routes` from the repository root. Read one topic with `python -m drama guide production/intake`, substituting the required key. Without Python, open ROUTER.yaml, its small category index and the named file or heading. No database is needed.
 
-1. Use intake, direction and color before planning. Keep plan, immutable script, approved references and producer decisions private.
+1. Check workflow/preferences and any private project overrides. Use intake, direction and color before planning. Keep plan, immutable script, approved references and producer decisions private.
 2. Use continuity, then run the planner. For each ready clip use prompt. Inspect the full result and resolve warnings before a separate authorized render.
 3. Use review, then the specific repair topic if needed. Update the checkpoint with actual evidence. Rerun the planner. A ready status describes dependencies only.
-4. Use edit for assembly and final review. Use learning/discover whenever a fix is unknown. Log what happened throughout production.
+4. Use edit for assembly and final review. If a fix is unknown, investigate privately. Use workflow/update for producer-requested changes.
 5. To resume, read the private project version, checkpoint and relevant brief. Reconcile active jobs against the provider before submitting anything.
 
-For a real run follow [Run a production](docs/production.md). Use event and status to reserve work, reconcile provider receipts, record take-specific decisions and hand off an observed world. Verify actual submission status before voiding a reservation. Use splice for targeted repairs and deliver for a review assembly. Log the request ID when recording a settled outcome. Use reflect, benchmark and replay before recommending a change.
+Use the [production workflow](docs/production.md) for job receipts, reviews and delivery. Verify submission status before voiding a reservation. Record the request ID with each settled outcome. For standalone planning, see [checkpoint inputs](docs/inputs.md#checkpoint).
 
-For a configured local profile, read [Local production memory](docs/local.md). Choose the intended owner, project and model. Use context for a bounded shortlist and graph for adjacent takes. Keep client-specific observations in project scope. Never promote a preference from an inferred choice. Rebuildable search entries are separate from the source records.
-
-Use [Verification and memory](docs/verification.md) for save, restore, evaluate and private lesson review. Treat search excerpts as leads. Read the full relevant route and any decision limits. Confirm contradictory instructions in a producer pop-up before applying them. Keep cloud operations off unless explicitly authorized.
+For detailed techniques, use the strategy routes linked from each skill. Use workflow/sources to locate the original pages when necessary. Never treat a case report as a standing instruction.
 
 For repository work, run `python -m unittest discover -s tests` and verify all example commands affected by the change. Keep the source map and decision record synchronized. Every public example must be fictional.

@@ -1,6 +1,6 @@
 # Run a production
 
-Use a fresh project ID for each locked production. The same event commands work with local files and [local PostgreSQL](local.md). The external agent directs, submits authorized jobs and reports provider receipts. This CLI never contacts a generation service. It verifies the operator's inputs and keeps the history.
+Use a fresh project ID for each locked production. Each event creates a private JSON revision. The external agent directs, submits authorized jobs and reports provider receipts. This CLI never contacts a generation service. It verifies the operator's inputs and keeps the history.
 
 ## Rehearse without a database
 
@@ -16,7 +16,7 @@ Choose a new directory for each rehearsal. Omit `--keep` for a disposable run. T
 ## Start a real run
 
 1. Read the whole brief, [producer decisions](decisions.md) and [input guide](inputs.md). Confirm actual model limits, assets, voice permissions, timeline and budget with the producer. Resolve conflicts in a pop-up. Keep media and JSON files private.
-2. Create an event JSON with `"action": "begin"` and `"project"` containing the full project object. Include a nonnegative `credit_budget` in the project. Use the exact model name in learning commands. The numbered files from the rehearsal show the complete shapes.
+2. Create an event JSON with `"action": "begin"` and `"project"` containing the full project object. Include a nonnegative `credit_budget` in the project. The numbered files from the rehearsal show the complete shapes.
 3. Use one event per revision. The first operation creates the production. Increment the revision for each subsequent successful event. Failed validation does not advance it.
 
 ```sh
@@ -33,7 +33,7 @@ Status lists ready, waiting, reserved, running, review, repair, report and appro
 | --- | --- |
 | begin | Supply the project object once. Save changes to the locked script as a new production. |
 | asset | Use a unique id, role, file path and approval reference. Register each image and saved element before reserving. Use role element for an element's approved local reference file. Reference an exact reviewed source with `"source": {"request":"one","second":1.2}` for borrowed material. Inspect the actual corrected frame yourself. |
-| reserve | Provide a unique request, the complete director card, quoted credits and authorization reference. Optionally include the actual context object. The job reserves capacity and returns the prompt package. Check its warnings. Issue a single authorized request through the external tool. |
+| reserve | Provide a unique request, the complete director card, quoted credits and authorization reference. The job reserves capacity and returns the prompt package. Check its warnings. Issue a single authorized request through the external tool. |
 | void | Use request, never_submitted set to true and a confirmation reason only after verifying the reservation never became a provider job. |
 | sync | Record request, provider_job and phase. Use running for an active provider job. Use succeeded with actual charged credits, a unique take name and the local file. Use cancelled or failed with actual charged credits and a reason. A provider overrun remains in the ledger and blocks further reservations over budget. |
 | review | Use request, exact take, reviewer, evidence and a sorted list of failed shot numbers starting at 1. Optional words supplies word timings. The tool analyzes the local file. Watch it in full and record manual findings. For a usable take supply an empty failed array and observed state. |
@@ -56,13 +56,35 @@ On successful review, observed holds the actual end, last_view, setting, lightin
 }
 ```
 
-For a linked clip copy the reviewed world to start_world on the director card. The declared start must match the preceding end. The system checks setup and room source IDs and the hashes of borrowed material. Dialogue can retain an accurate earlier setup. Action needs a corrected setup from the preceding take. Verify the picture and voice by eye and ear. Use the [clip evaluation guide](verification.md#inspect-a-render) to generate a contact sheet or a local transcript.
+For a linked clip copy the reviewed world to start_world on the director card. The declared start must match the preceding end. The system checks setup and room source IDs and the hashes of borrowed material. Dialogue can retain an accurate earlier setup. Action needs a corrected setup from the preceding take. Verify the picture and voice by eye and ear.
 
 ```sh
 python -m drama compare-frames private/original.mp4 private/corrected.png --start 1.2
 ```
 
 This diagnostic measures RGB shifts and pixel differences at two timestamps on 64 by 64 samples. Use corresponding views only. It cannot establish identity, packaging accuracy or lip sync.
+
+## Inspect a render
+
+Use the actual project and card for the clip. The following commands assume a local take and word timings for the fictional dialogue example. Choose a new JPEG path for the 12-frame contact sheet.
+
+```sh
+python -m drama evaluate examples/project.json examples/dialogue.json private/demo/take.mp4 --sheet private/demo/check.jpg
+python -m drama evaluate examples/project.json examples/dialogue.json private/demo/take.mp4 --words private/demo/words.json
+```
+
+Check duration, aspect, orientation, audio peak, likely cuts, black intervals and static frames against the intended edit. Camera motion and deliberate holds can mislead detectors.
+
+For speech checks, supply all words with timestamps in seconds, for example `[{"word":"You","start":1.2,"end":1.45}]`. The comparator checks word order against the script and approved spellings, ignoring case and punctuation. It flags speech within one second of either end and advises a 1.5-second tail.
+
+Alternatively, install the speech dependencies and point the tool at a local faster-whisper CTranslate2 model with its tokenizer and weights.
+
+```sh
+python -m pip install -r requirements-speech.txt
+python -m drama evaluate examples/project.json examples/dialogue.json private/demo/take.mp4 --whisper private/models/whisper
+```
+
+Watch the take at normal speed. Confirm voice, pronunciation, lip sync, identity, wardrobe, hands, product details, motion and continuity. Findings alone cannot approve a take or trigger a paid repair.
 
 ## Repair and deliver
 
@@ -79,18 +101,8 @@ Use the rehearsal's patch.json and edit.json as templates. Include the editor an
 
 Inspect the export with sound, muted and audio alone. Complete any requested grade, creative transitions, branded captions and sound design in the editor. Verify the destination aspect, protected area, levels, label legibility, caption timing and intended ending. Export does not grant sign-off or publish anything.
 
-## Learn from the run
+## Close a project
 
-Add the request ID to the [experience shape](../examples/experience.json) to link one observation to a settled job. The tool fills clip, model, charged credits, take, file hash and findings where available. It checks declared retrieval feedback against the supplied context. Record one outcome per job. The human verdict is a separate field. Follow [the learning workflow](verification.md#learn-from-outcomes) for approval, revision and revocation.
+Keep final decisions, credit receipts and the chosen cut together under private storage. Back up the numbered revisions along with every referenced asset and its original path. When resuming on another machine, check paths and run status with `--audit` before using any references. Check provider job IDs independently. A restored checkpoint does not cancel a job.
 
-```sh
-python -m drama reflect demo spare-key demo blocking
-python -m drama benchmark demo spare-key demo
-python -m drama replay demo spare-key demo examples/regression.json
-python -m drama propose demo spare-key demo APPROVED_LESSON_VERSION examples/regression.json
-```
-
-- Reflect distinguishes gaps, conflicting evidence, unsuccessful approaches and approved lessons. The optional changes array flags attempts that changed more than one thing. Treat results as observations. Check possible causes before reusing them.
-- Benchmark groups attempts by optional strategy and scene fields. Scene defaults to clip. Use comparable groups, complete histories and the same test cases. The first-pass rate uses the first recorded verdict for each observed clip. Cost, context characters, tokens and elapsed_s include retries. Missing measurements stay unknown. For calibration record one detector outcome per attempt, for example `"evaluation": {"flagged": true, "human": "clear"}`. Other human values are defect and unknown. The report counts misses and false alarms.
-- Replay checks where expected guides appear in the top five. Use independent cases from outside the learning journal. Add `--vectors` for semantic search. Supplied examples are regression fixtures and cannot establish real performance gains.
-- Propose requires an active reviewed lesson and passing retrieval cases including the intended route. Its output is a private draft carrying the source and evidence versions. A retrieval pass only proves the route was found. Before changing a shared solution, anonymize it, reproduce the failure, add a behavioral test and review all contrary evidence with the producer. If approved, submit the edited route and tests together through Git. Run the complete suite, inspect the diff and replay the cases. To undo a shared change revert that Git commit. To withdraw a private lesson record a revoke decision. Local indexes refresh on the next search.
+If the producer asks to reuse a solution, follow the [manual update procedure](../skills/update/SKILL.md). No command here rewrites production rules.

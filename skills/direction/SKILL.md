@@ -24,3 +24,29 @@ For each shot record ID, story job, in/out, subject, frame size, camera height, 
 For contact, show approach, contact, transfer and the new state. When intricate work fails, show the effort from a wider angle and reveal the completed object in a readable insert. Reserve time for the response. Avoid a sequence of pretty shots that leaves the viewer guessing who did what.
 
 Sources — A 1–16, 19–20, 23–41 · B 1–13, 21–32 · D 13–19 · X 4, 9 · Y 5–10
+
+## Work a beat from intention to cut
+
+For a fictional return to a workshop, the question is whether Jo will let a former partner back into the room. The script gives her a key and a line. Consider what is still unknown after the words. The viewer may believe she is grateful while remaining unsure whether the relationship has changed. Use the authorized final gesture to answer that question.
+
+| Beat | Tactic and trigger | Visible proof | Coverage and exit |
+| --- | --- | --- | --- |
+| Guard | Block the path until he shows what he found | Jo stays between him and the bench | Shared frame establishes the narrow aisle |
+| Recognize | Check the object in his open palm | Her eyes lower before she speaks | Single holds through the intake of breath |
+| Allow | Make space after the exchange | She draws the spare stool forward | A wider view reveals the opened path |
+
+Treat that table as a rehearsal exercise. In a locked production only use actions supported by the brief. Do not invent the stool or an additional outcome to make a weak ending stronger. Flag a missing payoff and offer a staging choice that preserves the text.
+
+For each planned cut ask what the viewer has just learned and where their eyes rest. A hand leaving frame low on the right can lead to the key at a similar height on the next view. Hold until the action is understood. Cutting immediately to an unrelated close-up can hide the reason for Jo's decision. Verify the full movement once at normal speed.
+
+### Choose the next reference
+
+- Use strategy/reveal for the audience and character knowledge table.
+- Use strategy/acting when a performance direction is just an emotion word.
+- Use strategy/axis before staging reverses, doors, mirrors or a change of direction.
+- Use strategy/camera for shot size, travel, landing and vertical composition.
+- Use strategy/timing to rehearse the words before locking the shot plan.
+
+Deliver the selected treatment with its risk, the allowed fallback, the beat ledger, floor plan and cut list. Show which shot supplies the first usable room view and each identity view for connected parts.
+
+Sources — A 3–13, 19–20, 28–34 · B 3–11, 21–26 · D 13–16, 25–30
