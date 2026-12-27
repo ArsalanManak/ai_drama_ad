@@ -2,6 +2,7 @@
 from collections import defaultdict
 import json
 from math import sqrt
+from pathlib import Path
 import os
 import re
 import sqlite3
@@ -19,6 +20,8 @@ def documents(path, project, model):
     for key in index():
         body = topic(key)
         yield {"id": key, "kind": "guide", "body": body, "version": digest(body)}
+    if not isinstance(path, Path):
+        yield from path.preferences(project, model)
     for event in active(path, project, model):
         yield {"id": event["version"], "kind": "lesson", "version": event["version"],
                "body": (f"{event['route']} | {event.get('resolution', event['reason'])} | "
@@ -116,6 +119,8 @@ def search(path, project, model, text, vectors=False, cloud=False, limit=5):
         # A stale remote copy must never reinstate a revoked or superseded lesson.
         current = {e["version"] for e in active(path, project, model)}
         rows = [r for r in rows if r["kind"] != "lesson" or r["version"] in current]
+    elif not isinstance(path, Path):
+        rows = path.search(project, model, text, engine, query, limit)
     else:
         docs = list(documents(path, project, model))
         rows = local_search(embed(docs, engine) if engine else docs, text, query, limit)

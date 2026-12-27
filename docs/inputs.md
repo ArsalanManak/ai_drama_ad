@@ -38,7 +38,7 @@ python -m drama record demo examples/experience.json
 python -m drama recall demo spare-key demo blocking
 ```
 
-The first command appends once under `private/demo/experiences.jsonl`. Repeating the same ID fails. Use a different owner folder for actual work. The second retrieves up to five recent matching observations, including failed attempts. Project scope stays with the project. Personal scope applies across that owner's projects. This journal is for a single trusted local operator. Folder names provide organization only. Use private storage with appropriate access controls. Do not use it as a shared service.
+With PostgreSQL configured, these commands use the [local event journal](local.md). In file mode the first command appends once under `private/demo/experiences.jsonl`. Repeating the same ID fails. Use a different owner folder for actual work. The second retrieves up to five recent matching observations, including failed attempts. Project scope stays with the project. Personal scope applies across that owner's projects. This journal is for a single trusted local operator. Folder names provide organization only. Use private storage with appropriate access controls. Do not use it as a shared service.
 
 
 See [Verification and memory](verification.md) for versioned snapshots, source take IDs, budget fields, media checks and evidence decisions.

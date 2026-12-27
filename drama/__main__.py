@@ -7,7 +7,6 @@ import sqlite3
 
 from . import tools
 
-from .memory import journal, recall, record
 from .plan import plan
 from .prompt import compile_prompt
 from .routing import index, read_json, topic
@@ -37,13 +36,9 @@ def main():
             print(*index(), sep="\n")
         elif args.command == "guide":
             print(topic(args.key))
-        elif args.command == "record":
-            print(json.dumps(record(journal(args.owner), read_json(args.entry))))
-        elif args.command == "recall":
-            print(json.dumps(recall(journal(args.owner), args.project, args.model, args.problem),
-                             ensure_ascii=False, indent=2))
         elif args.command not in ("plan", "prompt"):
-            print(json.dumps(tools.execute(args), ensure_ascii=False, indent=2, allow_nan=False))
+            print(json.dumps(tools.execute(args), ensure_ascii=False,
+                             indent=None if args.command == "context" else 2, allow_nan=False))
         else:
             project = read_json(args.project)
             state = read_json(args.state) if args.state else {}

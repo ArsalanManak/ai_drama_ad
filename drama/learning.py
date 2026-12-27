@@ -2,9 +2,9 @@
 from collections import defaultdict
 from hashlib import sha256
 import json
-import os
+from pathlib import Path
 
-from .memory import history
+from .memory import append, history
 from .plan import require, string
 from .routing import index
 
@@ -14,8 +14,8 @@ def digest(value):
     return sha256(data.encode()).hexdigest()
 
 
-def scoped(path, project, model):
-    for row in history(path):
+def scoped(path, project, model, problem=None):
+    for row in history(path, project=project, model=model, problem=problem):
         if row["model"] == model and (row["project"] == project or row["scope"] == "personal"):
             yield row
 
@@ -23,7 +23,7 @@ def scoped(path, project, model):
 def candidates(path, project, model, problem):
     """Each record describes one evaluated attempt. Count independent clips separately."""
     groups = defaultdict(list)
-    for row in scoped(path, project, model):
+    for row in scoped(path, project, model, problem):
         if row["problem"] == problem:
             groups[row["attempt"]].append(row)
     results = []
@@ -46,6 +46,8 @@ def candidates(path, project, model, problem):
 
 
 def events(path):
+    if not isinstance(path, Path):
+        return path.stream("decision")
     return path.with_name("decisions.jsonl")
 
 
@@ -65,16 +67,13 @@ def decide(path, decision):
         string(decision.get("regression"), "regression check result")
     entry = dict(decision)
     entry["version"] = digest(decision)
-    path.parent.mkdir(mode=0o700, exist_ok=True, parents=True)
-    fd = os.open(events(path), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
-    with os.fdopen(fd, "a", encoding="utf-8") as f:
-        f.write(json.dumps(entry, allow_nan=False) + "\n")
+    append(events(path), entry)
     return {"decision": entry["decision"], "version": entry["version"]}
 
 
 def active(path, project, model):
     latest = {}
-    for event in history(events(path)):
+    for event in history(events(path), project=project, model=model):
         if (event["project"], event["model"]) == (project, model):
             latest[(event["problem"], event["attempt"])] = event
     for (problem, approach), event in latest.items():

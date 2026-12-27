@@ -1,6 +1,6 @@
 # Verification and memory
 
-Run commands from the repository root. These examples use the fictional spare-key project. Keep scripts, access tokens, media, checkpoints, private indexes and evidence outside Git. Use an access-controlled workspace and back up the private folder separately. Each local owner folder assumes one trusted writer.
+Start with [Local production memory](local.md) for PostgreSQL, pgvector, backups and MCP. Run commands from the repository root. These examples use the fictional spare-key project. Keep scripts, access tokens, media, checkpoints, private indexes and evidence outside Git. Use an access-controlled workspace and back up the private folder separately. Each local owner folder assumes one trusted writer.
 
 ## Save and resume
 
@@ -10,7 +10,7 @@ python -m drama restore demo spare-key
 python -m drama restore demo spare-key --revision 1
 ```
 
-The first command saves the project and state in `private/demo/runs.sqlite`. Increment the revision by one per save. A stale revision fails. Restore prints the selected revision without overwriting files. Use its `payload.project` and `payload.state` as the two inputs to resume. Reconcile jobs with the provider first.
+The first command saves the project and state in local PostgreSQL when configured. In file mode it uses `private/demo/runs.sqlite`. Increment the revision by one per save. A stale revision fails. Restore prints the selected revision without overwriting files. Use its `payload.project` and `payload.state` as the two inputs to resume. Reconcile jobs with the provider first.
 
 - Use a new project ID for a changed script ledger, including approved pronunciation fields.
 - Include `"borrowed": {"1.1": "demo-a"}` on a started 1.2 to identify the selected source take. Include every dependency from the plan. Keep asset IDs and frame hashes in the private register. The check compares take IDs only.
@@ -48,7 +48,7 @@ python -m pip install -r requirements-search.txt
 python -m drama search demo spare-key demo "the character suddenly looks much older" --vectors
 ```
 
-Exact keys return the full local route. Keyword search uses SQLite FTS5 in memory. The optional vector path downloads BAAI/bge-small-en-v1.5 on first use and embeds locally. Set DRAMA_MODEL_CACHE to choose its cache directory. Local search rebuilds this small corpus per call. PostgreSQL uses English full-text search and pgvector. Both combine up to 40 results per ranking using reciprocal rank fusion, adding 1 / (60 + rank) for each match. Only the selected encoder participates in cosine ranking. Keyword parsing and ordering can differ between engines.
+Exact keys return the full local route. In file mode keyword search uses SQLite FTS5 in memory. The optional vector path downloads BAAI/bge-small-en-v1.5 on first use and embeds locally. Set DRAMA_MODEL_CACHE to choose its cache directory. File mode rebuilds this small corpus per call. Local PostgreSQL keeps a persistent index. PostgreSQL uses English full-text search and pgvector. Both combine up to 40 results per ranking using reciprocal rank fusion, adding 1 / (60 + rank) for each match. Only the selected encoder participates in cosine ranking. Keyword parsing and ordering can differ between engines.
 
 Search returns up to ten excerpts of 600 characters each. Consult the full source before applying advice. Keep mandatory rules active. Experiences include failures and unreviewed observations. Personal evidence can appear in other projects of the same owner and model.
 
@@ -78,7 +78,7 @@ Lessons group exact problem and attempt text by scope and model. Inspect support
 }
 ```
 
-Run `python -m drama decide demo private/demo/decision.json`. The operator is responsible for verifying the reviewer and the test result. Decisions append to `decisions.jsonl`. A new record for the same approach suspends the lesson until fresh review. Use `"decision": "revoke"` with the same project, model, problem and attempt plus reviewer, reason and route to withdraw it. Evidence stays available. Shared rules and model weights never change automatically.
+Run `python -m drama decide demo private/demo/decision.json`. The operator is responsible for verifying the reviewer and the test result. Decisions append to the PostgreSQL journal or, in file mode, to `decisions.jsonl`. A new record for the same approach suspends the lesson until fresh review. Use `"decision": "revoke"` with the same project, model, problem and attempt plus reviewer, reason and route to withdraw it. Evidence stays available. Shared rules and model weights never change automatically.
 
 ## Test the migration locally
 
@@ -98,7 +98,7 @@ python tests/postgres/fixture.py private/demo-vectors.json
 node tests/postgres/check.mjs private/demo-vectors.json
 ```
 
-## Future Supabase deployment
+## Optional Supabase deployment
 
 Keep this section for a separately authorized deployment. Review the [migration](../supabase/migrations/202612270001_drama_memory.sql) against a clean staging project with Auth and pgvector available. Check for existing names and extension schema. Apply it once through the project's migration process. Keep drama_private outside exposed schemas. Verify user isolation and restore from backup before introducing real data.
 

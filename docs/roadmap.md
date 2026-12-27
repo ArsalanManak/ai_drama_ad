@@ -5,7 +5,7 @@
 | 1 · Knowledge and routing | Source map, producer decisions, agent entry, skills and repair routes | Every route resolves. A specific defect retrieves one section. |
 | 2 · Local production pilot | Dependency map, checkpoint reader, clip prompt checks and private journal | Fictional project exercises A–D, approval, parallel work, locked speech and repeatable repairs. |
 | 3 · Production verification | Immutable script versions, approved pronunciation mapping, asset lineage, job events and media review | Resume a real pilot from a clean session. Block stale frames, duplicate submissions and out-of-budget repairs. Compare actual transcript and cut evidence with producer review. |
-| 4 · Shared private memory | Supabase PostgreSQL, pgvector and full-text search behind a provider interface | Run migrations on a test database. Verify isolation across two users, access controls, backups, index rebuild and results against explicit routes. |
+| 4 · Local private memory | PostgreSQL, pgvector, full-text search, dependency edges and scoped MCP access | Run migrations on a test database. Verify isolation across two users, access controls, backups, index rebuild and results against explicit routes. |
 | 5 · Evidence-led improvements | Scoped candidate lessons, contradiction checks, approval, versioned route changes and rollback | Replay a held-out defect. Measure first-pass approvals, credits per approved scene, repeat defects and context consumed. Verify that failed attempts and rejected lessons stay distinguishable. |
 
 ## Current status
@@ -13,7 +13,7 @@
 Stages 1 and 2 work offline. Stages 3–5 have a [locally tested implementation](verification.md).
 
 - Stage 3 checks saved state, script versions, pronunciation approvals, source takes and declared costs. FFmpeg and optional local speech recognition supply review evidence. A real production pilot and provider job reconciliation remain open.
-- Stage 4 includes a Supabase migration, access policies and a hybrid search adapter. PostgreSQL tests use local pgvector and simulated Auth roles. Hosted Auth, PostgREST and backup recovery still need a separate deployment exercise.
+- Stage 4 uses [local PostgreSQL](local.md) with pgvector, scoped preferences, context budgets, MCP and database backups. Local tests cover native PostgreSQL and recovery. The optional Supabase adapter has separate simulated Auth tests. Hosted deployment is outside the local workflow.
 - Stage 5 supports scoped recommendations, conflicting evidence, producer decisions, revocation, cost and retrieval reports. Shared procedure changes go through Git review. Measuring real approval gains, rerender rates and context savings requires production evidence.
 
 ## Data boundaries

@@ -14,7 +14,10 @@ def journal(owner):
     return ROOT / "private" / owner / "experiences.jsonl"
 
 
-def history(path):
+def history(path, **filters):
+    if not isinstance(path, Path):
+        yield from path.history(**filters)
+        return
     if path.is_file():
         with path.open(encoding="utf-8") as stream:
             for line in stream:
@@ -41,15 +44,24 @@ def record(path, entry):
                     "Invalid retrieval verdict")
     if entry["human"] != "unknown":
         string(entry["feedback"], "actual producer feedback")
-    require(all(old["id"] != entry["id"] for old in history(path)), "Duplicate experience ID")
+    require(all(old["id"] != entry["id"] for old in history(path, identifier=entry["id"])), "Duplicate experience ID")
+    append(path, entry)
+    return {"recorded": entry["id"], "status": "evidence-only"}
+
+
+def append(path, entry):
+    if not isinstance(path, Path):
+        path.append(entry)
+        return
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
     with os.fdopen(fd, "a", encoding="utf-8") as stream:
         stream.write(json.dumps(entry, ensure_ascii=False, allow_nan=False) + "\n")
-    return {"recorded": entry["id"], "status": "evidence-only"}
 
 
 def recall(path, project, model, problem):
+    if not isinstance(path, Path):
+        return list(reversed(list(path.history(project, model, problem, recent=True))))
     matches = (e for e in history(path)
                if (e["scope"] == "personal" or e["project"] == project)
                and e["model"] == model and e["problem"] == problem)

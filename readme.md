@@ -1,8 +1,20 @@
 # AI Drama Ad
 
-A production workflow for external AI agents directing multi-scene ads. Start with a locked script and approved references. The offline tools route questions, map dependencies, prepare a clip prompt and retain private feedback. The agent supplies the creative decisions and operates the production tools.
+A production workflow for external AI agents directing multi-scene ads. Start with a locked script and approved references. Local tools route questions, map dependencies, prepare clip prompts, inspect takes and retain private feedback. The agent supplies the creative decisions and operates the production tools.
 
 **Start here** · [Agent instructions](AGENTS.md) · [Producer decisions](docs/decisions.md) · [Source audit](docs/evidence.md) · [Build plan](docs/roadmap.md) · [Verification and memory](docs/verification.md)
+
+## Start local production memory
+
+Use [the local setup guide](docs/local.md) for Windows, macOS or Linux. It covers Docker Compose, native PostgreSQL, file imports, personal preferences, the MCP server and backup recovery. With an active virtual environment and Docker running, use
+
+```sh
+python -m pip install -r requirements-local.txt -r requirements-search.txt
+python -m drama local up
+python -m drama local status
+```
+
+PostgreSQL and pgvector run locally. No hosted database is required. The smaller file workflow remains available before setup.
 
 ## Try the six-clip example
 
@@ -33,11 +45,13 @@ Keep source PDFs, scripts, media, credentials and logs outside Git. Copy the [pr
 | `record` and `recall` | Local evidence by owner, project, model and problem |
 | `save` and `restore` | Versioned project checkpoints with script, source take and repair checks |
 | `evaluate` | Local video and audio checks, optional speech comparison and a contact sheet |
-| `search` and `reindex` | Scoped text search, optional BGE vectors and an opt-in Supabase index |
+| `search` and `reindex` | Scoped local search with optional BGE vectors and an opt-in Supabase adapter |
+| `context` and `graph` | Bounded retrieval and adjacent clip dependencies |
+| `preference` | Producer choices by profile, project and model |
 | `learn`, `decide` and `metrics` | Private lessons, counterexamples, producer decisions, costs and retrieval feedback |
 
 ## Next steps
 
-Run `python -m drama search demo spare-key demo "wardrobe drift"` to find a guide. See [Verification and memory](docs/verification.md) for the local database test, optional dependencies and future deployment steps. All production commands default to local storage. The reindex command requires explicit cloud access.
+Run `python -m drama search demo spare-key demo "wardrobe drift"` to find a guide. See [Verification and memory](docs/verification.md) for the local database test, optional dependencies and future deployment steps. All production commands default to local storage. Cloud access requires an explicit flag.
 
 The CLI never submits renders or grants approval. Check provider capabilities and review the actual take with the producer. Automated checks can miss visual errors and mishear words.

@@ -1,10 +1,23 @@
 """Additional CLI commands, loaded without importing optional ML runtimes."""
-from . import checkpoint, learning, media, retrieval
+from pathlib import Path
+
+from . import checkpoint, context, learning, local, media, memory, retrieval
 from .memory import journal
 from .routing import read_json
 
 
 def register(commands):
+    admin = commands.add_parser("local", help="Manage the local PostgreSQL installation")
+    admin.add_argument("action", choices=["up", "status", "stop", "backup", "recover"])
+    admin.add_argument("filename", nargs="?")
+    migrate = commands.add_parser("import-files", help="Import a profile into empty PostgreSQL storage")
+    migrate.add_argument("owner")
+    pref = commands.add_parser("preference", help="Log a producer preference or withdrawal")
+    pref.add_argument("owner")
+    pref.add_argument("entry")
+    graph = commands.add_parser("graph", help="Show immediate dependencies and consumers")
+    for key in ("owner", "project_id", "clip"):
+        graph.add_argument(key)
     review = commands.add_parser("evaluate", help="Inspect one local clip with FFmpeg")
     for key in ("project", "card", "video"):
         review.add_argument(key)
@@ -16,8 +29,9 @@ def register(commands):
     decision.add_argument("owner")
     decision.add_argument("entry")
     for command, help_text in (
+        ("context", "Build bounded local context for one task"),
         ("search", "Find guides, evidence and reviewed lessons"),
-        ("reindex", "Explicitly replace one private Supabase search index"),
+        ("reindex", "Refresh a scoped PostgreSQL search index"),
         ("learn", "Show evidence and counterexamples for a problem"),
         ("metrics", "Summarize recorded approvals and costs"),
         ("save", "Append a versioned production checkpoint"),
@@ -26,13 +40,17 @@ def register(commands):
         p = commands.add_parser(command, help=help_text)
         p.add_argument("owner")
         p.add_argument("project_id")
-        if command in ("search", "reindex", "learn", "metrics"):
+        if command in ("context", "search", "reindex", "learn", "metrics"):
             p.add_argument("model")
-        if command in ("search", "reindex"):
+        if command in ("context", "search", "reindex"):
             p.add_argument("--vectors", action="store_true", help="Use local BGE embeddings")
         if command in ("save", "restore", "reindex", "search"):
-            p.add_argument("--cloud", action="store_true", required=command == "reindex",
+            p.add_argument("--cloud", action="store_true",
                            help="Explicitly use an authenticated Supabase project")
+        if command == "context":
+            p.add_argument("query")
+            p.add_argument("--clip")
+            p.add_argument("--budget", type=int, default=3200)
         if command == "search":
             p.add_argument("query")
             p.add_argument("--limit", type=int, default=5)
@@ -53,10 +71,29 @@ def execute(args):
             words = media.transcribe(args.video, args.whisper)
         return media.evaluate(read_json(args.project), read_json(args.card),
                               args.video, words, args.sheet)
-    path = journal(args.owner)
+    if task == "local":
+        return local.manage(args.action, args.filename)
+    with local.store(args.owner, postgres=task in ("context", "import-files", "graph", "preference")) as path:
+        return dispatch(args, path)
+
+
+def dispatch(args, path):
+    task = args.command
+    if task == "import-files":
+        return path.import_files(journal(args.owner))
+    if task == "record":
+        return memory.record(path, read_json(args.entry))
+    if task == "recall":
+        return memory.recall(path, args.project, args.model, args.problem)
+    if task == "graph":
+        return path.graph(args.project_id, args.clip)
+    if task == "preference":
+        return path.set_preference(read_json(args.entry))
     if task == "decide":
         return learning.decide(path, read_json(args.entry))
     project = args.project_id
+    if task == "context":
+        return context.pack(path, project, args.model, args.query, args.clip, args.budget, args.vectors)
     if task == "learn":
         return learning.candidates(path, project, args.model, args.problem)
     if task == "metrics":
@@ -65,11 +102,16 @@ def execute(args):
         return retrieval.search(path, project, args.model, args.query,
                                 args.vectors, args.cloud, args.limit)
     if task == "reindex":
-        docs = list(retrieval.documents(path, project, args.model))
+        if not args.cloud:
+            if isinstance(path, Path):
+                raise ValueError("Start local PostgreSQL before reindexing")
+            engine = retrieval.encoder() if args.vectors else None
+            return path.refresh(project, args.model, engine, force=True)
+        docs = [d for d in retrieval.documents(path, project, args.model) if d["kind"] != "preference"]
         if args.vectors:
             retrieval.embed(docs, retrieval.encoder())
         return retrieval.rpc("reindex", dict(p_project=project, p_model=args.model, p_docs=docs))
-    db = path.with_name("runs.sqlite")
+    db = path.with_name("runs.sqlite") if isinstance(path, Path) else None
     if task == "save":
         payload = checkpoint.snapshot(read_json(args.project), read_json(args.state))
         if args.cloud:
@@ -81,9 +123,13 @@ def execute(args):
                 checkpoint.transition(previous["payload"], payload)
             return retrieval.rpc("checkpoint", dict(p_project=project, p_revision=args.revision,
                                                     p_payload=payload))
+        if db is None:
+            return path.save(project, payload, args.revision)
         return checkpoint.save(db, project, payload, args.revision)
     if task == "restore":
         if args.cloud:
             return retrieval.rpc("restore", dict(p_project=project, p_revision=args.revision))
+        if db is None:
+            return path.restore(project, args.revision)
         return checkpoint.restore(db, project, args.revision)
     raise ValueError("Unknown command")
