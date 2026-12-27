@@ -9,8 +9,8 @@ from .plan import number, require, string
 from .prompt import spoken_text
 
 
-def run(*cmd):
-    completed = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+def run(*cmd, timeout=180):
+    completed = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     require(completed.returncode == 0, f"{cmd[0]} could not read media or write output")
     return completed
 
@@ -139,3 +139,26 @@ def transcribe(video, model_dir):
     segments, _ = model.transcribe(samples, word_timestamps=True)
     return [{"word": w.word.strip(), "start": float(w.start), "end": float(w.end)}
             for segment in segments for w in segment.words if w.word.strip()]
+
+
+def sample_frame(path, second):
+    """Compare small RGB samples of two stills or two corresponding video frames."""
+    source = Path(path).resolve(strict=True)
+    require(source.is_file() and number(second, "frame second") >= 0, "Expected local frame")
+    cmd = ["ffmpeg", "-nostdin", "-v", "error", "-protocol_whitelist", "file",
+           "-i", str(source), "-ss", str(second), "-frames:v", "1", "-vf", "scale=64:64",
+           "-pix_fmt", "rgb24", "-f", "rawvideo", "-"]
+    frame = subprocess.run(cmd, capture_output=True, timeout=180, check=True).stdout
+    require(len(frame) == 64*64*3, "Frame outside media")
+    return frame
+
+
+def compare_frames(first, second, start=0, end=0):
+    a, b = sample_frame(first, start), sample_frame(second, end)
+    def mean(frame):
+        return [round(sum(frame[i::3])/4096, 2) for i in range(3)]
+    before, after = mean(a), mean(b)
+    return {"before_rgb": before, "after_rgb": after,
+            "shift_rgb": [round(y-x, 2) for x, y in zip(before, after)],
+            "mean_absolute_difference": round(sum(abs(x-y) for x, y in zip(a, b))/len(a), 3),
+            "manual": "Check framing, skin, identity, wardrobe, product scale and light by eye."}

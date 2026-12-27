@@ -145,7 +145,7 @@ class LocalDatabase(unittest.TestCase):
             async with stdio_client(config) as (reader, writer), ClientSession(reader, writer) as client:
                 await client.initialize()
                 tools = (await client.list_tools()).tools
-                self.assertEqual({t.name for t in tools}, {"guide", "context", "outcomes"})
+                self.assertEqual({t.name for t in tools}, {"guide", "context", "outcomes", "progress", "advice", "handoff"})
                 for tool in tools:
                     self.assertNotIn("owner", tool.inputSchema["properties"])
                 result = await client.call_tool("context", {"query": "wardrobe", "budget": 1600})
@@ -153,5 +153,8 @@ class LocalDatabase(unittest.TestCase):
                 self.assertLessEqual(len(result.content[0].text), 1600)
                 self.assertTrue(json.loads(result.content[0].text)["sources"])
                 self.assertFalse((await client.call_tool("outcomes", {})).isError)
+                self.assertFalse((await client.call_tool("progress", {})).isError)
+                self.assertFalse((await client.call_tool("handoff", {"clip": "1"})).isError)
+                self.assertFalse((await client.call_tool("advice", {"problem": "hands"})).isError)
                 self.assertFalse((await client.call_tool("guide", {"route": "repair/hands"})).isError)
         asyncio.run(check())

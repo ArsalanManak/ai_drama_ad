@@ -69,7 +69,7 @@ Launch the server from the repository root with the virtual environment's Python
 }
 ```
 
-Append `--vectors` to enable semantic retrieval. The server offers context, guide and outcomes. The process arguments fix its scope. It can refresh a disposable index but has no tools for approving work, editing evidence, rendering or running arbitrary SQL. A connected agent may transmit returned context to its model provider. Only connect a client authorized for that data.
+Append `--vectors` to enable semantic retrieval. The server offers context, guide, outcomes, progress, handoff and advice. Use the exact production model name to retrieve a managed run. See [Run a production](production.md). The process arguments fix its scope. It can refresh a disposable index but has no tools for approving work, editing evidence, rendering or running arbitrary SQL. A connected agent may transmit returned context to its model provider. Only connect a client authorized for that data.
 
 ## Backup and recovery
 

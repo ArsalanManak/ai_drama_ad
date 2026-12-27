@@ -4,6 +4,17 @@ A production workflow for external AI agents directing multi-scene ads. Start wi
 
 **Start here** · [Agent instructions](AGENTS.md) · [Producer decisions](docs/decisions.md) · [Source audit](docs/evidence.md) · [Build plan](docs/roadmap.md) · [Verification and memory](docs/verification.md)
 
+## Rehearse a complete production
+
+Use Python and FFmpeg with ffprobe. No database, generation account or credits are needed for the rehearsal.
+
+```sh
+python -m drama doctor
+python -m drama.pilot --keep private/demo-rehearsal
+```
+
+This creates a fictional two-clip production with one rejected take, a targeted repair, a 15-second test-pattern export, captions, a manifest and numbered event examples. Choose a new folder on repeat runs. See [Run a production](docs/production.md) to use a real brief and review actual renders.
+
 ## Start local production memory
 
 Use [the local setup guide](docs/local.md) for Windows, macOS or Linux. It covers Docker Compose, native PostgreSQL, file imports, personal preferences, the MCP server and backup recovery. With an active virtual environment and Docker running, use
@@ -43,6 +54,9 @@ Keep source PDFs, scripts, media, credentials and logs outside Git. Copy the [pr
 | `plan` | A/B/C/D classification, source dependencies, approval and retry status |
 | `prompt` | Ordered video prompt, image order, duration and timing warnings |
 | `record` and `recall` | Local evidence by owner, project, model and problem |
+| `event` and `status` | Managed asset versions, reservations, provider receipts, reviews, approvals and credit totals |
+| `compare-frames`, `splice` and `deliver` | Visual differences, targeted replacement, MP4 assembly, SRT captions and audit manifest |
+| `reflect`, `benchmark`, `replay` and `propose` | Conflict escalation, measured outcomes, route regressions and private change proposals |
 | `save` and `restore` | Versioned project checkpoints with script, source take and repair checks |
 | `evaluate` | Local video and audio checks, optional speech comparison and a contact sheet |
 | `search` and `reindex` | Scoped local search with optional BGE vectors and an opt-in Supabase adapter |

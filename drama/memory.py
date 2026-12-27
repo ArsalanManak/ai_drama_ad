@@ -30,7 +30,18 @@ def record(path, entry):
     require(entry["scope"] in ("project", "personal"), "Choose project or personal scope")
     require(entry["result"] in ("worked", "failed", "unclear"), "Invalid result")
     require(entry["human"] in ("unknown", "approved", "rejected"), "Invalid human review")
-    for field in ("credits", "tokens"):
+    for field in ("scene", "strategy", "take"):
+        if field in entry:
+            string(entry[field], field)
+    if "evaluation" in entry:
+        vote = entry["evaluation"]
+        require(type(vote["flagged"]) is bool and vote["human"] in ("defect", "clear", "unknown"),
+                "Record a detector flag and independent human verdict")
+    if "changes" in entry:
+        require(isinstance(entry["changes"], list), "Supply a list of changes")
+        for change in entry["changes"]:
+            string(change, "change")
+    for field in ("credits", "tokens", "elapsed_s", "context_chars"):
         if field in entry:
             require(number(entry[field], field) >= 0, f"Invalid {field}")
     if "retrieval" in entry:

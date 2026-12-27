@@ -110,7 +110,8 @@ def search(path, project, model, text, vectors=False, cloud=False, limit=5):
     require(1 <= limit <= 10, "Use a result limit between 1 and 10")
     string(text, "query")
     if text in set(index()):
-        return [{"kind": "guide", "id": text, "body": topic(text), "match": "explicit"}]
+        body = topic(text)
+        return [{"kind": "guide", "id": text, "body": body, "version": digest(body), "match": "explicit"}]
     engine = encoder() if vectors else None
     query = next(iter(engine.query_embed(text))).tolist() if engine else None
     if cloud:

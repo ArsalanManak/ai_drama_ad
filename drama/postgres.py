@@ -94,7 +94,9 @@ class Postgres:
                 for project, revision, data in db.execute(
                         "select project,revision,payload from checkpoints order by project,revision"):
                     payload = json.loads(data)
-                    require(payload == checkpoint.snapshot(payload["project"], payload["state"]),
+                    actual = checkpoint.snapshot(payload["project"], payload["state"],
+                                                 managed="production" in payload)
+                    require(all(payload[key] == value for key, value in actual.items()),
                             "Invalid saved checkpoint")
                     self.save(project, payload, revision)
                     counts["revisions"] += 1

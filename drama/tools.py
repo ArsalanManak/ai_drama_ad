@@ -2,11 +2,33 @@
 from pathlib import Path
 
 from . import checkpoint, context, learning, local, media, memory, retrieval
+from . import delivery, insights, production
 from .memory import journal
 from .routing import read_json
 
 
 def register(commands):
+    commands.add_parser("doctor", help="Check routes and media tools")
+    compare = commands.add_parser("compare-frames", help="Measure visual differences at two timestamps")
+    compare.add_argument("first")
+    compare.add_argument("second")
+    compare.add_argument("--start", type=float, default=0)
+    compare.add_argument("--end", type=float, default=0)
+    for name, keys in (
+        ("event", ["entry"]), ("status", []), ("deliver", ["edit", "folder"]),
+        ("splice", ["request", "replacements", "output"]),
+        ("reflect", ["model", "problem"]), ("benchmark", ["model"]),
+        ("replay", ["model", "cases"]), ("propose", ["model", "lesson", "cases"]),
+    ):
+        cmd = commands.add_parser(name)
+        for key in ["owner", "project_id", *keys]:
+            cmd.add_argument(key)
+        if name == "event":
+            cmd.add_argument("--revision", type=int, required=True)
+        if name == "status":
+            cmd.add_argument("--audit", action="store_true")
+        if "cases" in keys:
+            cmd.add_argument("--vectors", action="store_true")
     admin = commands.add_parser("local", help="Manage the local PostgreSQL installation")
     admin.add_argument("action", choices=["up", "status", "stop", "backup", "recover"])
     admin.add_argument("filename", nargs="?")
@@ -65,6 +87,10 @@ def register(commands):
 
 def execute(args):
     task = args.command
+    if task == "doctor":
+        return insights.doctor()
+    if task == "compare-frames":
+        return media.compare_frames(args.first, args.second, args.start, args.end)
     if task == "evaluate":
         words = read_json(args.words) if args.words else None
         if args.whisper:
@@ -82,7 +108,7 @@ def dispatch(args, path):
     if task == "import-files":
         return path.import_files(journal(args.owner))
     if task == "record":
-        return memory.record(path, read_json(args.entry))
+        return memory.record(path, production.link_experience(path, read_json(args.entry)))
     if task == "recall":
         return memory.recall(path, args.project, args.model, args.problem)
     if task == "graph":
@@ -92,6 +118,23 @@ def dispatch(args, path):
     if task == "decide":
         return learning.decide(path, read_json(args.entry))
     project = args.project_id
+    if task == "event":
+        return production.advance(path, project, args.revision, read_json(args.entry))
+    if task in ("status", "deliver", "splice"):
+        row = production.load(path, project)
+        if task == "status":
+            return production.status(row, audit=args.audit)
+        if task == "deliver":
+            return delivery.deliver(row, read_json(args.edit), args.folder)
+        return delivery.splice(row, args.request, read_json(args.replacements), args.output)
+    if task == "reflect":
+        return insights.reflect(path, project, args.model, args.problem)
+    if task == "benchmark":
+        return insights.benchmark(path, project, args.model)
+    if task == "replay":
+        return insights.replay(path, project, args.model, read_json(args.cases), args.vectors)
+    if task == "propose":
+        return insights.proposal(path, project, args.model, args.lesson, read_json(args.cases), args.vectors)
     if task == "context":
         return context.pack(path, project, args.model, args.query, args.clip, args.budget, args.vectors)
     if task == "learn":

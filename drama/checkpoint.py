@@ -7,7 +7,7 @@ from .learning import digest
 from .plan import number, plan, require, string
 
 
-def snapshot(project, state):
+def snapshot(project, state, *, managed=False):
     schedule = plan(project, state)
     budget = project.get("credit_budget")
     if budget is not None:
@@ -24,12 +24,17 @@ def snapshot(project, state):
                 credits = number(entry["credits"], "credits reserved or used")
                 require(credits >= 0, "Invalid credits")
                 spent += credits
-    require(budget is None or spent <= budget, "Credit budget exceeded")
+            if managed:
+                spent += number(item.get("reserved", 0), "reserved credits")
+    # Keep actual overruns visible. Managed runs enforce the budget before reservation.
+    require(managed or budget is None or spent <= budget, "Credit budget exceeded")
     return {"project": project, "state": state, "script_version": digest(project["script"]),
             "credits": spent if budget is not None else None}
 
 
 def transition(old, payload):
+    require(("production" in old) == ("production" in payload),
+            "Use production events for a managed run")
     require(old["script_version"] == payload["script_version"],
             "Script changed. Use a new project ID for a new locked version")
     for key, before in old["state"].items():
@@ -38,7 +43,8 @@ def transition(old, payload):
         require(after.get("repairs", [])[:len(repairs)] == repairs,
                 f"{key}: cannot discard repair history")
         if before.get("status") == "running":
-            require(after.get("status") in ("reviewed", "repair") or
+            void = payload.get("production", {}).get("jobs", {}).get(before["job"], {}).get("phase") == "void"
+            require(void or after.get("status") in ("reviewed", "repair") or
                     after.get("job") == before["job"], f"{key}: reconcile active job")
 
 

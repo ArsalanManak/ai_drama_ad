@@ -12,6 +12,8 @@ List clips in story order, with unique IDs, place IDs and line IDs, including em
 
 ## Checkpoint
 
+For a real production prefer the [managed event workflow](production.md). It creates these checkpoints from operations and verifies registered media. The following describes the raw checkpoint files used by the standalone planner and legacy imports.
+
 Maintain a JSON object keyed by clip ID. A missing entry is pending. Keep a separate versioned register of asset IDs, source frames, actual jobs, authorized charges and takes. Update the checkpoint from that register. Remove stale descendants and approvals from the active checkpoint when a take changes, preserving the audit history separately.
 
 | Status | Required action |
