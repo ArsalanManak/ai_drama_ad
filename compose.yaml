@@ -1,0 +1,37 @@
+name: ai-drama-ad
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: drama
+      POSTGRES_PASSWORD: ${DRAMA_ADMIN_PASSWORD:?Run python -m drama local up}
+      DRAMA_PASSWORD: ${DRAMA_PASSWORD:?Missing application password}
+    ports:
+      - "127.0.0.1:${DRAMA_PORT:-55432}:5432"
+    volumes:
+      - drama_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "drama"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  backup:
+    image: pgvector/pgvector:pg17
+    user: "${DRAMA_UID:-1000}:${DRAMA_GID:-1000}"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: drama
+      PGPASSWORD: ${DRAMA_ADMIN_PASSWORD:?Missing administrator password}
+    volumes:
+      - ./private/backups:/backups
+      - ./local/backup.sh:/backup.sh:ro
+    entrypoint: ["sh", "/backup.sh"]
+    command: ["daily"]
+    restart: unless-stopped
+volumes:
+  drama_data:

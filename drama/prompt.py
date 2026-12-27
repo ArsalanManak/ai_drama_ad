@@ -70,6 +70,23 @@ def references(project, card, row):
     return " ".join(descriptions), " ".join(elements)
 
 
+def spoken_text(line):
+    """Apply approved pronunciation spellings once to this line only."""
+    original = string(line["text"], "locked line")
+    changes = line.get("pronunciations", {})
+    if not changes:
+        return original
+    require(isinstance(changes, dict), "Expected pronunciation mapping")
+    for term, item in changes.items():
+        string(term, "original term")
+        string(item.get("approval"), "producer approval for pronunciation")
+        spelling = string(item["spelling"], "phonetic spelling")
+        require('"' not in spelling and "\n" not in spelling, "Invalid phonetic spelling")
+    pattern = r"(?<!\w)(?:" + "|".join(map(re.escape, sorted(changes, key=len, reverse=True))) + r")(?!\w)"
+    require(set(re.findall(pattern, original)) == set(changes), "Missing or overlapping pronunciation term")
+    return re.sub(pattern, lambda m: changes[m[0]]["spelling"], original)
+
+
 def compile_prompt(project, state, card):
     schedule = plan(project, state)
     key = card["clip"]
@@ -120,7 +137,7 @@ def compile_prompt(project, state, card):
             mode = line.get("mode", "dialogue")
             require(mode in ("dialogue", "narration", "offscreen"), "Unknown speech mode")
             require(mode != "dialogue" or speaker in people, "On-camera speaker must be visible")
-            text = string(line["text"], "locked line")
+            text = spoken_text(line)
             rate = 2.2 if mode == "narration" else 2.5
             estimate = number(line.get("performed_s", len(text.split()) / rate), "speech duration")
             require(estimate > 0, "Speech duration must be positive")

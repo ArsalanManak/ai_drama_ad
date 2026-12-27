@@ -1,0 +1,10 @@
+{
+  "id": "shop-light",
+  "scope": "project",
+  "project": "spare-key",
+  "model": "demo",
+  "reviewer": "Fictional producer",
+  "reason": "Match the demo shop opening.",
+  "decision": "approve",
+  "body": "Keep morning light from the east window at the bench."
+}

@@ -23,3 +23,8 @@ X and Y describe the same nine-scene production. Their scene counts add to 22 cl
 - D 56 also records an unresolved duplicate accessory in a different production. A count instruction needs a visual check.
 
 Treat film examples, editing ranges and color associations as proposals. The cited works in the bibliographies were not independently audited. Historical tool names, costs and limits are observations from those projects. Recheck capabilities for each new production. A one-off success does not establish a universal rule.
+
+
+## Software verification
+
+The architecture discussion on pages 146–159 motivates the observed world, explicit counterexamples, outcome benchmarks, evaluation checks and gated route changes. The [managed rehearsal](production.md) uses invented fixtures and simulated receipts to exercise those mechanics. No real producer verdict, visual quality score or production cost is inferred from the test.

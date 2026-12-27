@@ -1,9 +1,12 @@
-"""Offline CLI. No requests to a model, database or render provider."""
+"""Production CLI. Supabase operations require --cloud."""
 import argparse
 import json
 import sys
+import subprocess
+import sqlite3
 
-from .memory import journal, recall, record
+from . import tools
+
 from .plan import plan
 from .prompt import compile_prompt
 from .routing import index, read_json, topic
@@ -26,17 +29,16 @@ def main():
     find = commands.add_parser("recall", help="Retrieve up to five scoped experiences")
     for field in ("owner", "project", "model", "problem"):
         find.add_argument(field)
+    tools.register(commands)
     args = cli.parse_args()
     try:
         if args.command == "routes":
             print(*index(), sep="\n")
         elif args.command == "guide":
             print(topic(args.key))
-        elif args.command == "record":
-            print(json.dumps(record(journal(args.owner), read_json(args.entry))))
-        elif args.command == "recall":
-            print(json.dumps(recall(journal(args.owner), args.project, args.model, args.problem),
-                             ensure_ascii=False, indent=2))
+        elif args.command not in ("plan", "prompt"):
+            print(json.dumps(tools.execute(args), ensure_ascii=False,
+                             indent=None if args.command == "context" else 2, allow_nan=False))
         else:
             project = read_json(args.project)
             state = read_json(args.state) if args.state else {}
@@ -45,7 +47,7 @@ def main():
             else:
                 result = compile_prompt(project, state, read_json(args.card))
             print(json.dumps(result, ensure_ascii=False, indent=2))
-    except (ValueError, KeyError, OSError, TypeError, AttributeError) as exc:
+    except (sqlite3.Error, subprocess.SubprocessError, RuntimeError, ValueError, KeyError, OSError, TypeError, AttributeError) as exc:
         print(f"Check input: {exc}", file=sys.stderr)
         return 2
     return 0
