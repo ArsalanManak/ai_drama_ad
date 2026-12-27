@@ -13,6 +13,6 @@ description: Record unknown failures, scope a correction and retain validated re
 6. For a reusable candidate, check contrary evidence and overlapping guidance. Propose a compact problem, conditions, steps, verification and limits. Add a failing test, revise the route or skill and rerun the suite. Get explicit approval before promotion. Keep sensitive evidence private.
 7. After an accepted change record the Git revision and refresh only affected search entries when an index exists. Keep rollback possible. Compare first-pass acceptance, repeated defects, cost and context per approved scene against the previous version.
 
-Use `learn` to inspect counterexamples, `metrics` to identify weak retrieval, and `decide` to record approval or revocation. Recheck suspended lessons against the new evidence. See [Verification and memory](../../docs/verification.md).
+Use `learn` to inspect counterexamples, `metrics` to identify weak retrieval, and `decide` to record approval or revocation. Recheck suspended lessons against the new evidence. See [Lesson review](../../docs/production.md#approve-or-revoke-a-lesson).
 
 Sources — Production architecture discussion pp. 58–71, 118–141, 146–158 · D 47–56 · X 11–13 · Y 1, 15–16

@@ -12,9 +12,7 @@ List clips in story order, with unique IDs, place IDs and line IDs, including em
 
 ## Checkpoint
 
-For a real production prefer the [managed event workflow](production.md). It creates these checkpoints from operations and verifies registered media. The following describes the raw checkpoint files used by the standalone planner and legacy imports.
-
-Maintain a JSON object keyed by clip ID. A missing entry is pending. Keep a separate versioned register of asset IDs, source frames, actual jobs, authorized charges and takes. Update the checkpoint from that register. Remove stale descendants and approvals from the active checkpoint when a take changes, preserving the audit history separately.
+The [managed event workflow](production.md) creates checkpoints and verifies registered media. For standalone planning, use a [JSON object keyed by clip ID](../examples/checkpoint.json). A missing entry is pending. If a take changes, remove stale descendants and approvals from the active checkpoint and preserve the audit history.
 
 | Status | Required action |
 | --- | --- |
@@ -25,6 +23,19 @@ Maintain a JSON object keyed by clip ID. A missing entry is pending. Keep a sepa
 
 A reviewed clip can supply several checked assets. Add `handoff`, `empty:PLACE` or `look` to its `ready` array only after the relevant material passes. Keep approval separate from a room review. A take with a transcript doubt can still have a usable room. A wrong room needs repair before reuse. At the retry limit identify the best take, remaining defects and any references that still cannot be used.
 
+### Save and resume
+
+```sh
+python -m drama save demo spare-key examples/project.json examples/checkpoint.json --revision 1
+python -m drama restore demo spare-key
+python -m drama restore demo spare-key --revision 1
+```
+
+Use a fresh project ID for a new script version, including pronunciation changes. Increment the revision by one per save. Restore prints the latest or requested revision. Resume with `payload.project` and `payload.state` after reconciling active jobs. File mode stores this example in `private/demo/runs.sqlite`. [Configured PostgreSQL](local.md) stores revisions in the database.
+
+- Record each borrowed source by take ID, for example `"borrowed": {"1.1": "demo-a"}` on started clip 1.2. Keep frame hashes and asset IDs in the private register.
+- Preserve repair entries in order. If the project specifies `credit_budget`, enter nonnegative `credits` on every listed clip and repair. Use the original charge or reservation on the clip and incremental amounts on repairs. Raw saves reject over-budget totals.
+
 ## Director card
 
 Provide one [card](../examples/dialogue.json) for one ready clip. Enter consecutive shot end times relative to clip start. The first shot starts at zero. Include a shot's visible cast, single camera behavior, angle and size in view, lens in mm, action and ordered line IDs. Use explicit product placement for each shot showing a pack, plus the card's product description and product image. Insert actions should name any sleeves and hands the framing reveals.
@@ -32,15 +43,3 @@ Provide one [card](../examples/dialogue.json) for one ready clip. Enter consecut
 Images are supplied in attachment order. Each needs a unique ID, role, checked flag and job. Room, setup and face stills need full_frame and corrected. A room also needs empty and a place ID in for. An action setup needs last_usable. Face, hair and outfit use a character name in for. Outfit needs clothes_only. Use a cast element or one face still per person. A linked element requires new_look. Record a visible change_reason for a changed outfit. Review unchanged reference IDs yourself.
 
 The output wrapper contains the actual `prompt` plus attachment IDs and planning metadata. Only the prompt object goes to the selected model after review. Slot text, declared assets, ordering, basic word timing and the selected handoff are checked. The tool cannot tell if an asset is genuinely sharp, a direction has several actions, an omitted product is visible or timing is physically plausible. Check those manually against the brief and take.
-
-## Private evidence
-
-```sh
-python -m drama record demo examples/experience.json
-python -m drama recall demo spare-key demo blocking
-```
-
-With PostgreSQL configured, these commands use the [local event journal](local.md). In file mode the first command appends once under `private/demo/experiences.jsonl`. Repeating the same ID fails. Use a different owner folder for actual work. The second retrieves up to five recent matching observations, including failed attempts. Project scope stays with the project. Personal scope applies across that owner's projects. This journal is for a single trusted local operator. Folder names provide organization only. Use private storage with appropriate access controls. Do not use it as a shared service.
-
-
-See [Verification and memory](verification.md) for versioned snapshots, source take IDs, budget fields, media checks and evidence decisions.

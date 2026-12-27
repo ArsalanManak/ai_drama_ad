@@ -22,10 +22,8 @@ Run `python -m drama routes` from the repository root. Read one topic with `pyth
 4. Use edit for assembly and final review. Use learning/discover whenever a fix is unknown. Log what happened throughout production.
 5. To resume, read the private project version, checkpoint and relevant brief. Reconcile active jobs against the provider before submitting anything.
 
-For a real run follow [Run a production](docs/production.md). Use event and status to reserve work, reconcile provider receipts, record take-specific decisions and hand off an observed world. Verify actual submission status before voiding a reservation. Use splice for targeted repairs and deliver for a review assembly. Log the request ID when recording a settled outcome. Use reflect, benchmark and replay before recommending a change.
+Use the [production workflow](docs/production.md) for job receipts, reviews and delivery. Verify submission status before voiding a reservation. Record the request ID with each settled outcome. For standalone planning, see [checkpoint inputs](docs/inputs.md#checkpoint).
 
-For a configured local profile, read [Local production memory](docs/local.md). Choose the intended owner, project and model. Use context for a bounded shortlist and graph for adjacent takes. Keep client-specific observations in project scope. Never promote a preference from an inferred choice. Rebuildable search entries are separate from the source records.
-
-Use [Verification and memory](docs/verification.md) for save, restore, evaluate and private lesson review. Treat search excerpts as leads. Read the full relevant route and any decision limits. Confirm contradictory instructions in a producer pop-up before applying them. Keep cloud operations off unless explicitly authorized.
+For [local memory](docs/local.md), confirm the owner, project and model. Keep client observations in project scope. Read the full route and any decision limits before applying a search result. Never infer a preference. Keep cloud operations off unless explicitly authorized.
 
 For repository work, run `python -m unittest discover -s tests` and verify all example commands affected by the change. Keep the source map and decision record synchronized. Every public example must be fictional.

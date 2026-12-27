@@ -49,9 +49,11 @@ The graph shows the required handoff from 1.1 to 1.2 and the next handoff to 2. 
 
 - Use the [preference example](../examples/preference.json) for an explicit producer choice. Project scope is the default. Personal scope carries the preference across that profile's projects for the same model. Keep client details in project scope. Use the same ID, scope and model for revisions. Record a revoke decision to withdraw the preference. Previous versions remain in the event log.
 - Treat preferences and approved lessons as guidance. Keep the locked script, mandatory rules and current brief in force. If instructions conflict, ask the producer in a pop-up before applying the affected rule.
-- Log one experience per attempt, including failures. Follow the [lesson review procedure](verification.md#learn-from-outcomes) to validate, approve or withdraw a lesson. A new observation for that approach suspends the previous approval. Metrics flag missing or irrelevant context by source version. They never change model weights or shared rules.
-- Search builds a local project and model index on demand. A relevant journal event or a guide change triggers a refresh. Unchanged vectors are reused. Use `python -m drama reindex demo spare-key demo --vectors` to force a complete rebuild.
-- Context selects up to ten search hits, prioritizing relevant preferences, reviewed lessons, guides and then raw evidence. Clip edges come first. The budget limits serialized characters, including metadata, from 512 to 12000. The omitted count covers rows left out of this shortlist. Retrieve the full guide separately. Context is advisory and may be incomplete.
+- Log one experience per attempt, including failures. Use [lesson review](production.md#approve-or-revoke-a-lesson) to validate, approve or withdraw a lesson.
+- Use `python -m drama search demo spare-key demo "wardrobe drift" --limit 3` for keyword search. An exact route key returns its full text. Other queries return up to ten 600-character excerpts. Consult the full source before using a result.
+- File mode rebuilds a SQLite FTS5 index per query. PostgreSQL keeps an index per profile, project and model. Changes to guides and relevant records trigger a refresh that reuses unchanged vectors. To rebuild, run `python -m drama reindex demo spare-key demo --vectors`.
+- Hybrid search combines up to 40 keyword and 40 matching-encoder cosine results by adding `1 / (60 + rank)` for each match. Keyword parsing differs between engines.
+- Context selects up to ten search hits, prioritizing relevant preferences, reviewed lessons, guides and then raw evidence. Clip edges come first except for exact route lookups. The budget limits serialized characters, including metadata, from 512 to 12000. The omitted count covers rows left out of this shortlist. Retrieve the full guide separately. Context is advisory and may be incomplete.
 
 ## Connect an agent over stdio
 
@@ -69,7 +71,7 @@ Launch the server from the repository root with the virtual environment's Python
 }
 ```
 
-Append `--vectors` to enable semantic retrieval. The server offers context, guide, outcomes, progress, handoff and advice. Use the exact production model name to retrieve a managed run. See [Run a production](production.md). The process arguments fix its scope. It can refresh a disposable index but has no tools for approving work, editing evidence, rendering or running arbitrary SQL. A connected agent may transmit returned context to its model provider. Only connect a client authorized for that data.
+Append `--vectors` to enable semantic retrieval. The server offers context, guide, outcomes, progress, handoff and advice. Use the exact production model name to retrieve a managed run. The process arguments fix its scope. It can refresh a disposable index but has no tools for approving work, editing evidence, rendering or running arbitrary SQL. A connected agent may transmit returned context to its model provider. Only connect a client authorized for that data.
 
 ## Backup and recovery
 
@@ -86,4 +88,28 @@ Recovery creates a separate database and prints its name. It never replaces the 
 
 For a dedicated local PostgreSQL 17 cluster with pgvector installed, create a database named drama. Set DRAMA_PASSWORD to a fresh strong password and apply `psql -X -d drama -f local/schema.sql` as the cluster administrator. This creates or updates the drama_app role and its password. Set DRAMA_BACKEND to postgres and DRAMA_PORT to the local port. The client always connects to loopback. Docker lifecycle commands are for the Compose installation only. For native backups use PostgreSQL's pg_dump and pg_restore or run [backup.sh](../local/backup.sh) with BACKUP_DIR and the PostgreSQL connection environment configured.
 
-Run `python -m unittest discover -s tests` for file mode. On a disposable local database, set DRAMA_TEST_POSTGRES to 1 to also exercise app permissions, profile isolation, legacy import, context, vector reuse, learning and a real MCP client. These tests write fictional data under unique profiles. The optional [Supabase migration test](verification.md#test-the-migration-locally) runs separately.
+Run `python -m unittest discover -s tests` for file mode. On a disposable local database, set DRAMA_TEST_POSTGRES to 1 to also exercise app permissions, profile isolation, legacy import, context, vector reuse, learning and a real MCP client. These tests write fictional data under unique profiles.
+
+## Optional Supabase adapter
+
+Skip this section for local production. To test the [migration](../supabase/migrations/202612270001_drama_memory.sql) offline after installing dependencies, use Node.js and npm. These checks run PostgreSQL and pgvector in PGlite with simulated Auth roles.
+
+```sh
+npm ci --ignore-scripts --prefix tests/postgres
+node tests/postgres/check.mjs
+```
+
+For a real embedding check, install the search dependencies, create the ignored `private` directory and choose a new filename.
+
+```sh
+python tests/postgres/fixture.py private/demo-vectors.json
+node tests/postgres/check.mjs private/demo-vectors.json
+```
+
+Only deploy with explicit authorization. Review the migration against a clean staging project with Auth and pgvector. Apply it once and keep `drama_private` outside exposed schemas. Verify login, token expiry, REST access, user isolation and backup recovery before using client data.
+
+Use `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and a signed-in user's `SUPABASE_ACCESS_TOKEN`. Keep privileged keys out of the CLI. Check both the authenticated cloud identity and local profile before uploading.
+
+- `save --cloud` sends the full project, script and state. `restore --cloud` reads the independent cloud revision history.
+- `python -m drama reindex demo spare-key demo --cloud --vectors` replaces the scoped cloud index with guide text, evidence excerpts, approved lessons and embeddings. Review the data first. Omit `--vectors` for keyword search.
+- Add `--cloud --vectors` to search that index. Refresh after changes and revocations. The CLI hides remote lessons without matching active local decisions, but old excerpts remain in storage until the next rebuild. Keep the source journal and decisions backed up locally.

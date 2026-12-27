@@ -56,13 +56,35 @@ On successful review, observed holds the actual end, last_view, setting, lightin
 }
 ```
 
-For a linked clip copy the reviewed world to start_world on the director card. The declared start must match the preceding end. The system checks setup and room source IDs and the hashes of borrowed material. Dialogue can retain an accurate earlier setup. Action needs a corrected setup from the preceding take. Verify the picture and voice by eye and ear. Use the [clip evaluation guide](verification.md#inspect-a-render) to generate a contact sheet or a local transcript.
+For a linked clip copy the reviewed world to start_world on the director card. The declared start must match the preceding end. The system checks setup and room source IDs and the hashes of borrowed material. Dialogue can retain an accurate earlier setup. Action needs a corrected setup from the preceding take. Verify the picture and voice by eye and ear.
 
 ```sh
 python -m drama compare-frames private/original.mp4 private/corrected.png --start 1.2
 ```
 
 This diagnostic measures RGB shifts and pixel differences at two timestamps on 64 by 64 samples. Use corresponding views only. It cannot establish identity, packaging accuracy or lip sync.
+
+## Inspect a render
+
+Use the actual project and card for the clip. The following commands assume a local take and word timings for the fictional dialogue example. Choose a new JPEG path for the 12-frame contact sheet.
+
+```sh
+python -m drama evaluate examples/project.json examples/dialogue.json private/demo/take.mp4 --sheet private/demo/check.jpg
+python -m drama evaluate examples/project.json examples/dialogue.json private/demo/take.mp4 --words private/demo/words.json
+```
+
+Check duration, aspect, orientation, audio peak, likely cuts, black intervals and static frames against the intended edit. Camera motion and deliberate holds can mislead detectors.
+
+For speech checks, supply all words with timestamps in seconds, for example `[{"word":"You","start":1.2,"end":1.45}]`. The comparator checks word order against the script and approved spellings, ignoring case and punctuation. It flags speech within one second of either end and advises a 1.5-second tail.
+
+Alternatively, install the speech dependencies and point the tool at a local faster-whisper CTranslate2 model with its tokenizer and weights.
+
+```sh
+python -m pip install -r requirements-speech.txt
+python -m drama evaluate examples/project.json examples/dialogue.json private/demo/take.mp4 --whisper private/models/whisper
+```
+
+Watch the take at normal speed. Confirm voice, pronunciation, lip sync, identity, wardrobe, hands, product details, motion and continuity. Findings alone cannot approve a take or trigger a paid repair.
 
 ## Repair and deliver
 
@@ -81,16 +103,48 @@ Inspect the export with sound, muted and audio alone. Complete any requested gra
 
 ## Learn from the run
 
-Add the request ID to the [experience shape](../examples/experience.json) to link one observation to a settled job. The tool fills clip, model, charged credits, take, file hash and findings where available. It checks declared retrieval feedback against the supplied context. Record one outcome per job. The human verdict is a separate field. Follow [the learning workflow](verification.md#learn-from-outcomes) for approval, revision and revocation.
+Record each attempt once in order with a unique ID. For a managed run, add the settled request ID to the [experience record](../examples/experience.json). The tool fills clip, model, charge, take, media hash and findings where available. Keep the observed result separate from the producer verdict. The fictional record below has no verdict. Skip the first command if you already recorded it during local setup.
 
 ```sh
+python -m drama record demo examples/experience.json
+python -m drama recall demo spare-key demo blocking
+python -m drama learn demo spare-key demo blocking
+python -m drama metrics demo spare-key demo
 python -m drama reflect demo spare-key demo blocking
 python -m drama benchmark demo spare-key demo
 python -m drama replay demo spare-key demo examples/regression.json
-python -m drama propose demo spare-key demo APPROVED_LESSON_VERSION examples/regression.json
 ```
 
+File mode stores evidence in `private/demo/experiences.jsonl`. Recall returns up to five recent matches for the same model and problem. Project evidence stays in that project. Personal evidence applies across the owner's projects.
+
+- Metrics exclude unknown first verdicts from the approval rate. Costs include failed attempts. Supply `credits` and `tokens` when known. Optional retrieval feedback uses the returned source ID and version, for example `"retrieval": [{"id":"repair/hands","version":"demo-v1","verdict":"irrelevant"}]`. Choose helpful, irrelevant, missing or unknown. Linked requests check feedback against saved context.
 - Reflect distinguishes gaps, conflicting evidence, unsuccessful approaches and approved lessons. The optional changes array flags attempts that changed more than one thing. Treat results as observations. Check possible causes before reusing them.
 - Benchmark groups attempts by optional strategy and scene fields. Scene defaults to clip. Use comparable groups, complete histories and the same test cases. The first-pass rate uses the first recorded verdict for each observed clip. Cost, context characters, tokens and elapsed_s include retries. Missing measurements stay unknown. For calibration record one detector outcome per attempt, for example `"evaluation": {"flagged": true, "human": "clear"}`. Other human values are defect and unknown. The report counts misses and false alarms.
 - Replay checks where expected guides appear in the top five. Use independent cases from outside the learning journal. Add `--vectors` for semantic search. Supplied examples are regression fixtures and cannot establish real performance gains.
-- Propose requires an active reviewed lesson and passing retrieval cases including the intended route. Its output is a private draft carrying the source and evidence versions. A retrieval pass only proves the route was found. Before changing a shared solution, anonymize it, reproduce the failure, add a behavioral test and review all contrary evidence with the producer. If approved, submit the edited route and tests together through Git. Run the complete suite, inspect the diff and replay the cases. To undo a shared change revert that Git commit. To withdraw a private lesson record a revoke decision. Local indexes refresh on the next search.
+
+### Approve or revoke a lesson
+
+Run `learn` for the exact problem and inspect the supporting and contrary records for each attempted fix. Resolve conflicts with the producer in a pop-up. Replay the defect. Only after explicit approval, prepare a private decision file with the actual evidence version, reviewer and regression result. Include the producer's resolution when evidence conflicts.
+
+```json
+{
+  "project": "spare-key", "model": "demo", "problem": "blocking",
+  "attempt": "Name the hand and use the reviewed pose in the next opening.",
+  "route": "repair/blocking", "decision": "approve",
+  "evidence_version": "<from learn>", "reviewer": "<producer reference>",
+  "reason": "<why this applies>", "regression": "<test and outcome>",
+  "resolution": "<producer limits if evidence conflicts>"
+}
+```
+
+Run `python -m drama decide demo private/demo/decision.json`. The operator verifies the reviewer and test result. Decisions append to PostgreSQL or the profile's `decisions.jsonl`. New evidence for an approach suspends its approval until fresh review. To withdraw it, use `"decision": "revoke"` with the same scope, problem, attempt and route, plus reviewer and reason. The evidence remains available.
+
+### Propose a shared change
+
+Use an active lesson version from `decide` and passing retrieval cases covering its route.
+
+```sh
+python -m drama propose demo spare-key demo APPROVED_LESSON_VERSION examples/regression.json
+```
+
+The output is a private draft with source and evidence versions. Anonymize it, reproduce the defect and add a behavioral regression test. Review contrary evidence with the producer. After approval, submit the route and tests together through Git. Revert that commit to undo the shared change. Local indexes refresh on the next search.
