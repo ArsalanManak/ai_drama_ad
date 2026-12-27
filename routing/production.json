@@ -1,0 +1,9 @@
+{
+  "intake": "skills/intake/SKILL.md",
+  "direction": "skills/direction/SKILL.md",
+  "color": "skills/color/SKILL.md",
+  "continuity": "skills/continuity/SKILL.md",
+  "prompt": "skills/prompt/SKILL.md",
+  "review": "skills/review/SKILL.md",
+  "edit": "skills/edit/SKILL.md"
+}

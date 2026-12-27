@@ -1,0 +1,24 @@
+{
+  "clip": "1.2", "seconds": 8,
+  "style": "Natural live action on 35 mm film with visible skin texture.",
+  "cast": {"Jo": {"outfit": "indigo denim overalls, ivory shirt, tan boots, short curls, bare face"}},
+  "images": [
+    {"id": "wide-a", "role": "setup", "full_frame": true, "corrected": true, "checked": true, "job": "maps the bench, key, light and position only."},
+    {"id": "jo-a", "role": "face", "for": "Jo", "full_frame": true, "corrected": true, "checked": true, "job": "defines Jo's face, curls, skin and build."},
+    {"id": "overalls", "role": "outfit", "for": "Jo", "clothes_only": true, "checked": true, "job": "defines Jo's full outfit including her boots."},
+    {"id": "key", "role": "prop", "for": "key", "checked": true, "job": "defines the single brass key."}
+  ],
+  "setting": "Repair shop, green bench beneath the east window.",
+  "start": "Jo stands left of the bench with a key in her right hand.",
+  "prop_states": "The brass key stays in Jo's right hand until she sets it on the bench in shot 2.",
+  "lighting": "Broad morning light from the east window, natural skin tones throughout.",
+  "color": "Ivory tile, indigo denim and a brass accent.",
+  "eyelines": "Jo looks at the person just right of the lens, then down to the bench.",
+  "acting": "A short exhale before she speaks, shoulders relaxing as the key lands.",
+  "shots": [
+    {"end": 4.5, "view": "Medium close-up from the doorway", "mm": 50, "camera": "Level at eye height", "visible": ["Jo"], "action": "Jo turns toward the doorway with the key in her right hand.", "lines": ["L2"]},
+    {"end": 8, "view": "Insert from above the bench", "mm": 50, "camera": "Stationary overhead view", "visible": [], "action": "Jo's right hand places the brass key on the green bench."}
+  ],
+  "end": "The key rests on the bench as Jo's empty right hand lifts away.",
+  "sound": "Loose fan belt ticking, a light step and brass meeting wood."
+}
