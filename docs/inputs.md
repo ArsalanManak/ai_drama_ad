@@ -6,7 +6,7 @@ Use UTF-8 JSON. Run from the repository root. Invalid inputs exit with code 2. T
 
 Supply the chosen model name, mode, verified duration range in seconds, image limit and supported ratios. Record the source and date in `verified`. The agent checks actual tool availability, resolution, audio and saved-element support before execution. For other ratios supply `safe_height` as top and bottom percentages. The example limits are invented.
 
-The script array is the canonical line ledger for the CLI. Each unique ID has a speaker, exact text, optional mode (dialogue, narration, offscreen) and optional measured `performed_s`. The voices map stores the fixed voice descriptions. Verify against the original private script and separately review approved pronunciation exceptions. This version passes locked text through unchanged.
+The script array is the canonical line ledger for the CLI. Each unique ID has a speaker, exact text, optional mode (dialogue, narration, offscreen) and optional measured `performed_s`. The voices map stores the fixed voice descriptions. Verify against the original private script and separately review approved pronunciation exceptions. For an approved exception, add a field such as `"pronunciations": {"Jo": {"spelling": "Joe", "approval": "demo-review-1"}}` on the line containing that exact word. The replacement applies only to speech. Use original text for captions and print. The approval field records a reference supplied by the operator. Review it independently.
 
 List clips in story order, with unique IDs, place IDs and line IDs, including empty arrays for silence. A place ID denotes the same physical layout across visits. Use `continues` and `kind` for dialogue or action carrying over from an earlier clip. Disconnected returns automatically borrow empty views from the first registered visit. A time-card montage can borrow multiple places. For a same-day change supply `same_day` with source, reason and either `reuse-assets` or `borrow-look`. See [the example](../examples/project.json).
 
@@ -39,3 +39,6 @@ python -m drama recall demo spare-key demo blocking
 ```
 
 The first command appends once under `private/demo/experiences.jsonl`. Repeating the same ID fails. Use a different owner folder for actual work. The second retrieves up to five recent matching observations, including failed attempts. Project scope stays with the project. Personal scope applies across that owner's projects. This journal is for a single trusted local operator. Folder names provide organization only. Use private storage with appropriate access controls. Do not use it as a shared service.
+
+
+See [Verification and memory](verification.md) for versioned snapshots, source take IDs, budget fields, media checks and evidence decisions.

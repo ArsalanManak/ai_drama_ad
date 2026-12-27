@@ -2,7 +2,7 @@
 
 A production workflow for external AI agents directing multi-scene ads. Start with a locked script and approved references. The offline tools route questions, map dependencies, prepare a clip prompt and retain private feedback. The agent supplies the creative decisions and operates the production tools.
 
-**Start here** · [Agent instructions](AGENTS.md) · [Producer decisions](docs/decisions.md) · [Source audit](docs/evidence.md) · [Build plan](docs/roadmap.md)
+**Start here** · [Agent instructions](AGENTS.md) · [Producer decisions](docs/decisions.md) · [Source audit](docs/evidence.md) · [Build plan](docs/roadmap.md) · [Verification and memory](docs/verification.md)
 
 ## Try the six-clip example
 
@@ -31,5 +31,13 @@ Keep source PDFs, scripts, media, credentials and logs outside Git. Copy the [pr
 | `plan` | A/B/C/D classification, source dependencies, approval and retry status |
 | `prompt` | Ordered video prompt, image order, duration and timing warnings |
 | `record` and `recall` | Local evidence by owner, project, model and problem |
+| `save` and `restore` | Versioned project checkpoints with script, source take and repair checks |
+| `evaluate` | Local video and audio checks, optional speech comparison and a contact sheet |
+| `search` and `reindex` | Scoped text search, optional BGE vectors and an opt-in Supabase index |
+| `learn`, `decide` and `metrics` | Private lessons, counterexamples, producer decisions, costs and retrieval feedback |
 
-The CLI does not send a render, inspect pixels, transcribe speech, authenticate a reviewer or verify a provider's capabilities. It checks declared data. The agent and producer still need to inspect the actual media. Cloud memory and semantic search are planned.
+## Next steps
+
+Run `python -m drama search demo spare-key demo "wardrobe drift"` to find a guide. See [Verification and memory](docs/verification.md) for the local database test, optional dependencies and future deployment steps. All production commands default to local storage. The reindex command requires explicit cloud access.
+
+The CLI never submits renders or grants approval. Check provider capabilities and review the actual take with the producer. Automated checks can miss visual errors and mishear words.

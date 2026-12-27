@@ -8,11 +8,17 @@
 | 4 · Shared private memory | Supabase PostgreSQL, pgvector and full-text search behind a provider interface | Run migrations on a test database. Verify isolation across two users, access controls, backups, index rebuild and results against explicit routes. |
 | 5 · Evidence-led improvements | Scoped candidate lessons, contradiction checks, approval, versioned route changes and rollback | Replay a held-out defect. Measure first-pass approvals, credits per approved scene, repeat defects and context consumed. Verify that failed attempts and rejected lessons stay distinguishable. |
 
-Stages 1 and 2 are available for offline evaluation. No project data has been imported into a cloud database. The pilot is a structured exercise, not a live render benchmark.
+## Current status
+
+Stages 1 and 2 work offline. Stages 3–5 have a [locally tested implementation](verification.md).
+
+- Stage 3 checks saved state, script versions, pronunciation approvals, source takes and declared costs. FFmpeg and optional local speech recognition supply review evidence. A real production pilot and provider job reconciliation remain open.
+- Stage 4 includes a Supabase migration, access policies and a hybrid search adapter. PostgreSQL tests use local pgvector and simulated Auth roles. Hosted Auth, PostgREST and backup recovery still need a separate deployment exercise.
+- Stage 5 supports scoped recommendations, conflicting evidence, producer decisions, revocation, cost and retrieval reports. Shared procedure changes go through Git review. Measuring real approval gains, rerender rates and context savings requires production evidence.
 
 ## Data boundaries
 
-Git stores approved general procedures, anonymized tests and versioned routes. Private storage holds original documents, script versions, audio, images, video and client-specific history. Keep media IDs and hashes alongside records in the eventual database. Rebuild search indexes from approved sources and authorized evidence.
+Git stores approved general procedures, anonymized tests and versioned routes. Private storage holds original documents, script versions, audio, images, video and client-specific history. Keep media IDs and hashes alongside records in private storage. Rebuild search indexes from approved sources and authorized evidence.
 
 For shared memory, start with owner-scoped projects, scenes, clips, dependency edges, attempts and assets. Link human reviews and corrections to the exact take. Link candidate lessons to supporting and contrary evidence. Store the route ID, source version, applicability, retrieved context size and outcome. Enforce isolation before combining keyword and vector rankings. Mandatory rules stay active regardless of similarity. Benchmark before considering a second vector provider.
 

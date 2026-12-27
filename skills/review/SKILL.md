@@ -25,4 +25,6 @@ Locate the exact defect. Try a trim, edge crop on the edit only, color match, au
 
 If a provider refuses material, respect its decision, record the reason and request a compliant alternative when necessary. Keep model refusals separate from technical failures.
 
+Use `python -m drama evaluate` for local evidence. Verify the reported boundaries and speech by eye and ear. Leave unchecked items open. See [Verification and memory](../../docs/verification.md).
+
 Sources — D 6, 27–32, 39, 45–48, 56–58 · A 20, 29, 38–41 · B 28, 30 · Y 7–8, 15–16

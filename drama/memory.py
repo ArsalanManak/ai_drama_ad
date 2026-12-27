@@ -5,7 +5,7 @@ import os
 import re
 from pathlib import Path
 
-from .plan import require, string
+from .plan import number, require, string
 from .routing import ROOT
 
 
@@ -27,6 +27,18 @@ def record(path, entry):
     require(entry["scope"] in ("project", "personal"), "Choose project or personal scope")
     require(entry["result"] in ("worked", "failed", "unclear"), "Invalid result")
     require(entry["human"] in ("unknown", "approved", "rejected"), "Invalid human review")
+    for field in ("credits", "tokens"):
+        if field in entry:
+            require(number(entry[field], field) >= 0, f"Invalid {field}")
+    if "retrieval" in entry:
+        seen = set()
+        require(isinstance(entry["retrieval"], list), "Expected retrieval feedback list")
+        for hit in entry["retrieval"]:
+            key = (string(hit["id"], "retrieved ID"), string(hit["version"], "source version"))
+            require(key not in seen, "Duplicate retrieval feedback")
+            seen.add(key)
+            require(hit["verdict"] in ("helpful", "irrelevant", "missing", "unknown"),
+                    "Invalid retrieval verdict")
     if entry["human"] != "unknown":
         string(entry["feedback"], "actual producer feedback")
     require(all(old["id"] != entry["id"] for old in history(path)), "Duplicate experience ID")

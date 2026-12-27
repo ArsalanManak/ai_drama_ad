@@ -18,3 +18,9 @@ runs/
 *.png
 *.jpg
 *.webp
+
+node_modules/
+*.webm
+*.mkv
+*.srt
+*.vtt
