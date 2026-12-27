@@ -1,0 +1,13 @@
+{
+  "id": "trial-001",
+  "project": "spare-key",
+  "clip": "1.2",
+  "scope": "project",
+  "model": "demo",
+  "problem": "blocking",
+  "observation": "The key changed hands across the cut.",
+  "attempt": "Name the hand and use the reviewed pose in the next opening.",
+  "result": "unclear",
+  "human": "unknown",
+  "evidence": "Synthetic test record. No render or human verdict."
+}

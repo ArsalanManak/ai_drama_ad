@@ -1,0 +1,15 @@
+{
+  "1.1": {
+    "status": "reviewed",
+    "take": "demo-a",
+    "approval": "demo-a",
+    "evidence": "Fictional demonstration of a checked take, frames and transcript.",
+    "ready": ["handoff", "empty:shop"],
+    "outfits": {"Jo": "indigo denim overalls, ivory shirt, tan boots, short curls, bare face"},
+    "last_view": "Wide from the counter",
+    "end": "Jo stands left of the bench with a key in her right hand.",
+    "lighting": "Broad morning light from the east window, natural skin tones throughout.",
+    "color": "Ivory tile, indigo denim and a brass accent.",
+    "setting": "Repair shop, green bench beneath the east window."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "The spare key",
+  "model": {
+    "name": "Fictional test model",
+    "mode": "omni_reference",
+    "verified": "Synthetic limits for offline testing only",
+    "min_s": 4, "max_s": 15, "image_limit": 6, "ratios": ["9:16"]
+  },
+  "aspect": "9:16",
+  "voices": {"Jo": "Low alto, Northern English accent, clear and direct."},
+  "script": [
+    {"id": "L1", "speaker": "Jo", "text": "I thought you lost it."},
+    {"id": "L2", "speaker": "Jo", "text": "You never stopped looking."}
+  ],
+  "clips": [
+    {"id": "1.1", "places": ["shop"], "lines": ["L1"]},
+    {"id": "1.2", "places": ["shop"], "continues": "1.1", "kind": "dialogue", "lines": ["L2"]},
+    {"id": "2", "places": ["shop"], "continues": "1.2", "kind": "action", "lines": []},
+    {"id": "3", "places": ["yard"], "lines": [], "same_day": {
+      "from": "2", "mode": "borrow-look", "reason": "Oil splashes onto Jo's sleeve at the end of the previous clip."
+    }},
+    {"id": "4", "places": ["stop"], "lines": [], "same_day": {
+      "from": "1.1", "mode": "reuse-assets", "reason": "A simultaneous cutaway uses an existing prop and an unseen street."
+    }},
+    {"id": "5", "places": ["shop"], "lines": []}
+  ]
+}
