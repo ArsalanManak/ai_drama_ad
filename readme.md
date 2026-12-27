@@ -2,6 +2,10 @@
 
 Plan multi-scene ads from a locked script, track approved takes and assemble a review cut. The tools run locally. Your production agent submits authorized renders, and the producer approves the results.
 
+## Start with the full playbooks
+
+The [seven production books](playbooks/README.md) include all 188 source pages in anonymized Markdown. Read the [direction master](playbooks/direction-master.md), the [producer decisions](docs/decisions.md) and the rest of the collection before planning a full production. The [case log](playbooks/case-production-log.md) and [repair report](playbooks/case-decisions.md) document the same 22 clips.
+
 ## Try it locally
 
 Run from the repository root with Python 3.10 or newer. The six-clip example needs no database or generation credits.
@@ -30,10 +34,11 @@ python -m drama.pilot --keep private/demo-rehearsal
 | Look up a technique or fix | [Strategies](routing/strategy.json) · [Repairs](routing/repair.json) |
 | Add a rule or preference on request | [Manual updates](skills/update/SKILL.md) · [Preferences](preferences/README.md) |
 
-Use one route at a time. The detailed procedures include examples, checks and references to the producer’s private PDFs. The [source map](docs/evidence.md) explains optional local page lookup.
+Production, strategy and repair guides include the supporting pages by default. Use `--brief` for a short refresher. The books work without PDFs or extra packages. The [source map](docs/evidence.md) explains optional private PDF lookup.
 
 ```sh
 python -m drama routes
+python -m drama guide full/D
 python -m drama guide production/continuity
 python -m drama guide strategy/frame-match
 python -m drama guide repair/wardrobe

@@ -3,6 +3,8 @@ name: color
 description: Plan a story-specific palette, lock connected light and color, then match the grade.
 ---
 
+**Full source pages** · [C 1–6](../../playbooks/color.md#page-1) · [D 15–17](../../playbooks/direction-master.md#page-15) · [D 22–24](../../playbooks/direction-master.md#page-22) · [D 31](../../playbooks/direction-master.md#page-31) · [D 41–45](../../playbooks/direction-master.md#page-41) · [A 14–18](../../playbooks/directing-playbook.md#page-14) · [A 23–24](../../playbooks/directing-playbook.md#page-23) · [B 12–16](../../playbooks/directors-bible.md#page-12) · [B 21–25](../../playbooks/directors-bible.md#page-21) · [X 10–11](../../playbooks/case-production-log.md#page-10) · [Y 9–12](../../playbooks/case-decisions.md#page-9)
+
 # Color across the story
 
 Start with the audience, time, weather, location, emotional arc, recurring object and approved packaging. Mark the lowest and highest beats and separate them on at least two dimensions. Locate the turn and plan the intervening steps. Choose a constant anchor that viewers can follow across the changes.

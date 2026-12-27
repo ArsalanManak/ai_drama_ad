@@ -2,7 +2,7 @@
 import shutil
 
 from . import checkpoint, delivery, media, production
-from .routing import ROOT, index, read_json, topic
+from .routing import ROOT, guide, index, read_json
 
 
 def register(commands):
@@ -41,7 +41,7 @@ def execute(args):
     if task == "doctor":
         routes = list(index())
         for key in routes:
-            if not topic(key).strip():
+            if not guide(key).strip():
                 raise ValueError(f"Empty guide {key}")
         return {"routes": len(routes), "media": {cmd: bool(shutil.which(cmd))
                 for cmd in ("ffmpeg", "ffprobe")}}

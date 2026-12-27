@@ -3,6 +3,8 @@ name: edit
 description: Assemble selected material, check caption and mix choices and report delivery status.
 ---
 
+**Full source pages** · [D 12–15](../../playbooks/direction-master.md#page-12) · [D 45–48](../../playbooks/direction-master.md#page-45) · [D 56–58](../../playbooks/direction-master.md#page-56) · [A 19–27](../../playbooks/directing-playbook.md#page-19) · [A 39–41](../../playbooks/directing-playbook.md#page-39) · [B 17–26](../../playbooks/directors-bible.md#page-17) · [C 4–6](../../playbooks/color.md#page-4) · [X 11–13](../../playbooks/case-production-log.md#page-11) · [Y 15–16](../../playbooks/case-decisions.md#page-15)
+
 # Edit and hand off
 
 Assemble accepted intervals in story order. Separate generated duration from usable runtime. Let story turns and eye trace motivate cuts. Match a movement, use a reaction or introduce the next sound before the picture. Give listeners enough time to register a change. Test the opening promise against the last image.

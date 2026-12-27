@@ -1,6 +1,6 @@
 # Source map and strength of evidence
 
-Page numbers refer to the supplied PDFs, counted from page one. The originals remain private. These IDs are for tracing a decision without putting a client brief, cast, media, product claims or exact script into Git.
+The [full Markdown collection](../playbooks/README.md) covers D, A, B, C, T, X and Y. Page numbers count from PDF page one. The original files and private identifiers stay local. P is the separate planning conversation and is excluded from the public transcription.
 
 | ID | Pages | What it contributes |
 | --- | ---: | --- |
@@ -41,7 +41,7 @@ Treat film examples, editing ranges and color associations as proposals. The cit
 
 ## Private source lookup
 
-The guides are operational adaptations. For full text, diagrams and original examples, use your PDF viewer with the page counts above. Optionally place copies under `private/sources/` named by ID, for example `D.pdf`, `A.pdf` and `P.pdf`. This folder is ignored by Git. With Poppler’s pdftotext on PATH, run the following from the repository root.
+The task guides combine operating instructions and full linked passages. For original identifiers, page layout and graphical diagrams, use your private PDF viewer. Optionally place copies under `private/sources/` named by ID, for example `D.pdf`, `A.pdf` and `P.pdf`. This folder is ignored by Git. With Poppler’s pdftotext on PATH, run the following from the repository root.
 
 ```sh
 python -m drama source D 23 24

@@ -2,6 +2,8 @@
 
 ## Budget speech and action
 
+**Full source pages** · [D 9](../playbooks/direction-master.md#page-9) · [D 12–15](../playbooks/direction-master.md#page-12) · [D 40–46](../playbooks/direction-master.md#page-40) · [T 4–8](../playbooks/prompt-templates.md#page-4) · [Y 13–15](../playbooks/case-decisions.md#page-13)
+
 Build the timeline in seconds before choosing shots. For recorded speech, measure the actual first sound and last phoneme including pauses. Otherwise use 2.5 words per second of dialogue or 2.2 for narration as first estimates. Read names, numbers and unusual terms aloud. Count their spoken form. A price written as one number may take several words to say.
 
 Reserve one second of natural sound before speech and at least one after. Aim for 1.5 at the end. Add the duration of actions that need their own time. A speaker turning while delivering a line uses the same interval. A silent response after the line usually needs another second or two. Check total duration and each shot against the verified model limits.
@@ -15,6 +17,8 @@ Keep each generated shot at least three seconds. Five to six seconds can let a c
 Sources — D 9, 12–15, 40–46 · T 4–8 · Y 13–15 · producer decisions
 
 ## Stage a product demonstration
+
+**Full source pages** · [D 18–20](../playbooks/direction-master.md#page-18) · [D 40–45](../playbooks/direction-master.md#page-40) · [D 51–56](../playbooks/direction-master.md#page-51) · [T 3–6](../playbooks/prompt-templates.md#page-3) · [Y 6–11](../playbooks/case-decisions.md#page-6)
 
 Check the approved pack image against the script before planning the reveal. Record printed spelling, front design, physical dimensions, container type, count, state of opening and any separate contents. Resolve discrepancies with the producer. Keep pronunciation guidance out of visible label text. If no scale is supplied, request a real comparison before making a claim about size.
 

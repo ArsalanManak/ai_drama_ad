@@ -3,6 +3,8 @@ name: direction
 description: Turn a script into a beat ledger, performance choices and editable coverage.
 ---
 
+**Full source pages** · [D 1–7](../../playbooks/direction-master.md#page-1) · [D 12–20](../../playbooks/direction-master.md#page-12) · [D 25–34](../../playbooks/direction-master.md#page-25) · [A 1–41](../../playbooks/directing-playbook.md#page-1) · [B 1–32](../../playbooks/directors-bible.md#page-1) · [C 1–6](../../playbooks/color.md#page-1) · [T 4–5](../../playbooks/prompt-templates.md#page-4) · [X 3–7](../../playbooks/case-production-log.md#page-3) · [Y 4–7](../../playbooks/case-decisions.md#page-4)
+
 # Direct the change
 
 Write one sentence stating whose decision matters, what blocks it and what the last image proves. Distinguish stated facts from your interpretation. For an ad, identify the single thing viewers should understand or do. Flag unsubstantiated outcomes. A visible demonstration only establishes the action shown.

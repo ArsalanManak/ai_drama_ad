@@ -2,6 +2,8 @@
 
 ## Decide which jobs can overlap
 
+**Full source pages** · [D 3–11](../playbooks/direction-master.md#page-3) · [D 25–40](../playbooks/direction-master.md#page-25) · [Y 1–7](../playbooks/case-decisions.md#page-1) · [X 3–7](../playbooks/case-production-log.md#page-3)
+
 For each clip list every input that must be observed in a previous result. Give it a source clip, a specific asset and a reason. If a reference is already approved, name its existing ID. If the scene requires a change created on screen, say exactly where the change becomes visible. Check dependency readiness separately from model capacity, producer approval and permission to spend.
 
 Run the six-clip example with an empty state, then with `--state examples/checkpoint.json`. Predict the outcome before reading the plan.
@@ -23,6 +25,8 @@ Sources — D 7–11, 25–39 · Y 1–7 · producer decisions
 
 ## Build a reference register
 
+**Full source pages** · [D 16–24](../playbooks/direction-master.md#page-16) · [D 28–34](../playbooks/direction-master.md#page-28) · [D 56–61](../playbooks/direction-master.md#page-56) · [T 3–6](../playbooks/prompt-templates.md#page-3) · [X 7–11](../playbooks/case-production-log.md#page-7) · [Y 5–10](../playbooks/case-decisions.md#page-5)
+
 Prepare a contact sheet grouped by identity, stage, clothing, location and object. Assign every asset a stable ID and one job. Record approval, version, where it came from, what it establishes and when it expires. Inspect each actual image. A filename describing an empty shop can hide a person behind a counter.
 
 - Identity. For each visible role choose the correct age and body stage. Anchor face shape, hairline, skin texture, build and any permanent feature. Keep temporary makeup or dirt separately. For a first appearance use the approved element. If a new appearance needs a hair view, show only the relevant hair information. Once a corrected face still establishes it, remove competing sources.
@@ -36,6 +40,8 @@ Sources — D 16–22, 28–34, 56–61 · T 3–6 · X 7–11 · Y 5–10
 
 ## Handoff a linked part
 
+**Full source pages** · [D 21–34](../playbooks/direction-master.md#page-21) · [D 39–46](../playbooks/direction-master.md#page-39) · [D 59–61](../playbooks/direction-master.md#page-59) · [T 3](../playbooks/prompt-templates.md#page-3) · [T 7–8](../playbooks/prompt-templates.md#page-7) · [X 8–10](../playbooks/case-production-log.md#page-8) · [Y 5–12](../playbooks/case-decisions.md#page-5)
+
 Stop at the last usable frame. An unplanned ending, distorted face or damaged transition can make the actual file end a poor source. Record the take ID, exact second, last accepted shot size and direction, left and right positions, distance, stance, gaze, occupied hands, objects, changes to clothing and any motion still underway. Describe what you can see. Leave obscured details uncertain until another frame resolves them.
 
 For continuing dialogue, check the corrected setup against that record. If people remain at the bench, keep it for geography. Retain one checked face view per person while the appearance is accurate, plus each clothes-only flat lay. If Jo sits down, replace the obsolete standing setup. If only a cuff changes, repair the relevant look and keep unrelated face anchors. Copy stable setting, wardrobe, lighting, color and voice wording exactly. Brief the new view as the first requested shot. An attached wide exists to define positions. Replaying it would add an unwanted establishing shot.
@@ -47,6 +53,8 @@ Before release, play the adjoining second from both clips in sequence. Watch the
 Sources — D 21–34, 39–46 · T 3, 7–8 · X 8–10 · Y 5–12 · producer decisions
 
 ## Match a regenerated frame
+
+**Full source pages** · [D 22–24](../playbooks/direction-master.md#page-22) · [D 29–32](../playbooks/direction-master.md#page-29) · [D 53](../playbooks/direction-master.md#page-53) · [D 59](../playbooks/direction-master.md#page-59) · [C 4–6](../playbooks/color.md#page-4) · [X 10–11](../playbooks/case-production-log.md#page-10) · [Y 8–14](../playbooks/case-decisions.md#page-8)
 
 Use this for the same composition and content. Pick a sharp reviewed moment at the scale needed. Export a full-resolution PNG, for example `ffmpeg -n -ss 5.2 -i private/take.mp4 -frames:v 1 private/frame.png`. Check the actual frame for motion smear and blink. Regenerate one frame at a time at high quality, targeting 4K at the original aspect. Preserve framing, gaze, hairline, real skin texture, hands, seams and set geometry. Upscaling alone cannot supply missing detail.
 

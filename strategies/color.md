@@ -2,6 +2,8 @@
 
 ## Translate a story into a palette
 
+**Full source pages** · [C 1–6](../playbooks/color.md#page-1) · [A 14–18](../playbooks/directing-playbook.md#page-14) · [A 23–24](../playbooks/directing-playbook.md#page-23) · [B 12–16](../playbooks/directors-bible.md#page-12) · [B 29–31](../playbooks/directors-bible.md#page-29) · [D 15](../playbooks/direction-master.md#page-15) · [D 31](../playbooks/direction-master.md#page-31) · [D 41](../playbooks/direction-master.md#page-41)
+
 Read the ending, the low point and the turn together. Give each a short feeling and intensity. Identify fixed facts first, including time of day, weather, practical sources, wardrobe, skin and packaging. Choose one object or color the audience should recognize throughout. Decide which two visual qualities can change enough to separate the low and high without violating continuity. Test a small frame from each beat beside the others.
 
 For a fictional workshop that reopens after a long closure, the brass key can remain recognizable as conditions change.
@@ -21,6 +23,8 @@ Review a strip of frames in story order and a second strip grouped by location. 
 Sources — C 1–5 · A 14–18, 23–24 · B 12–16, 29–31 · D 15, 31, 41
 
 ## Match a scene and verify the grade
+
+**Full source pages** · [C 4–6](../playbooks/color.md#page-4) · [A 14–18](../playbooks/directing-playbook.md#page-14) · [B 12–16](../playbooks/directors-bible.md#page-12) · [B 26](../playbooks/directors-bible.md#page-26) · [D 22–24](../playbooks/direction-master.md#page-22) · [D 46–48](../playbooks/direction-master.md#page-46) · [X 10–12](../playbooks/case-production-log.md#page-10)
 
 Choose the hero image from an approved take with readable skin, neutral surfaces, useful shadow detail and the anchor color visible. Save a still and note the input color space, camera side, time, weather, source direction and material you can compare in the reverse. A close-up dominated by a dark jacket has a different average brightness than the wide. Compare corresponding surfaces.
 

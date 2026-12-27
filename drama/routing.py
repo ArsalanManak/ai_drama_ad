@@ -1,4 +1,4 @@
-"""Read a small topic index, then one section. Never load all skills at startup."""
+"""Read full Markdown playbooks or a task with its supporting pages."""
 import json
 import re
 from pathlib import Path
@@ -54,3 +54,28 @@ def source(code, first, last=None):
         ).stdout
     except FileNotFoundError:
         raise ValueError("For text lookup install Poppler or open the original PDF") from None
+
+
+def guide(name, brief=False):
+    """Expand the page links in the task guide using only the committed books."""
+    body = topic(name)
+    if brief or name.startswith("full/"):
+        return body
+    links = re.findall(
+        r"\[([DABCTXY]) (\d+)(?:–(\d+))?\]\((?:\.\./)+playbooks/([a-z-]+\.md)#page-(\d+)\)",
+        body,
+    )
+    if not links:
+        return body
+    parts = [body, topic("workflow/decisions")]
+    available = read_json(ROOT / "routing/full.json")
+    books = {}
+    for code, start, stop, filename, anchor in links:
+        if code not in books:
+            books[code] = re.split(r"(?m)(?=^## Page \d+$)", topic("full/" + code))
+        first, last = int(start), int(stop or start)
+        if (start != anchor or available[code] != "playbooks/" + filename
+                or not 1 <= first <= last < len(books[code])):
+            raise ValueError(f"Check the source link in {name} for {code} {first}–{last}")
+        parts.append(f"# {code} · {filename}\n\n" + "".join(books[code][first:last+1]).strip())
+    return "\n\n".join(parts)

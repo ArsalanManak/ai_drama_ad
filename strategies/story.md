@@ -2,6 +2,8 @@
 
 ## Plan the reveal
 
+**Full source pages** · [A 3–8](../playbooks/directing-playbook.md#page-3) · [A 23–27](../playbooks/directing-playbook.md#page-23) · [A 30–34](../playbooks/directing-playbook.md#page-30) · [B 3–5](../playbooks/directors-bible.md#page-3) · [B 21–25](../playbooks/directors-bible.md#page-21) · [B 29–31](../playbooks/directors-bible.md#page-29) · [D 12–15](../playbooks/direction-master.md#page-12)
+
 Read the last image first on the second pass. Ask what the viewer should be able to say about the decision at that point. Work back to the smallest piece of evidence that makes it believable. Mark the earliest point it may enter the frame, including through a reflection, prop, sound or character reaction. Check that the opening makes a promise that the ending can fulfil.
 
 Use a knowledge table when the viewer and protagonist may discover the same fact at different times. In a fictional scene Jo assumes her brother gave up looking for a key.
@@ -22,6 +24,8 @@ Sources — A 1–8, 23–27, 30–34 · B 2–5, 21–25, 29–31 · D 12–15
 
 ## Direct a performance
 
+**Full source pages** · [A 3–8](../playbooks/directing-playbook.md#page-3) · [A 29–34](../playbooks/directing-playbook.md#page-29) · [B 3–5](../playbooks/directors-bible.md#page-3) · [B 21–25](../playbooks/directors-bible.md#page-21) · [D 12–15](../playbooks/direction-master.md#page-12) · [D 40–46](../playbooks/direction-master.md#page-40)
+
 Translate the emotional description into a goal a performer can try, the resistance they encounter and a change the viewer can see. Separate what the speaker says from what they want the other person to do. A useful direction for denial might be “finish tidying the bench before meeting her eyes.” Keep the physical business simple enough to finish on time.
 
 Choose a baseline for each participant. A person who normally fills silence might leave a pause after a difficult question. Someone usually still might straighten their back for the first time. Mark that departure once. Placing it on every line makes the turning point hard to see. Keep age, stage, vocal texture and habitual posture consistent as emotion changes.
@@ -40,6 +44,8 @@ Sources — A 3–8, 29–34 · B 3–5, 21–25 · D 12–15, 40–46
 
 ## Maintain an axis
 
+**Full source pages** · [A 8–13](../playbooks/directing-playbook.md#page-8) · [A 19–20](../playbooks/directing-playbook.md#page-19) · [B 6–11](../playbooks/directors-bible.md#page-6) · [B 26](../playbooks/directors-bible.md#page-26) · [D 21](../playbooks/direction-master.md#page-21) · [D 25–33](../playbooks/direction-master.md#page-25) · [D 41–45](../playbooks/direction-master.md#page-41)
+
 Sketch the floor from above before naming screen sides. Place the shop entrance on the west wall, the long bench along the north wall and a broad window on the east wall. Jo stands west of her brother. Their line runs east to west. Set both cameras south of that line, facing into the room. In the shared view Jo is on screen left, looking right. Her brother looks left. Write their physical positions separately from their positions in the image.
 
 For Jo's single, put the lens just beside her brother's shoulder on the established side. His shoulder can establish the distance. For his reverse, move next to Jo while remaining south. Match the relative height of each gaze. If he sits, Jo looks down and he looks up. The window still illuminates from the east. On Jo, it lights the front of her face. On him it may rim his hair. Repeating “light from camera left” in both shots could move the window.
@@ -53,6 +59,8 @@ At a handoff compare the last accepted frame with the first readable frame of th
 Sources — A 8–13, 19–20 · B 6–11, 26 · D 21, 25–33, 41–45
 
 ## Choose a camera behavior
+
+**Full source pages** · [A 9–14](../playbooks/directing-playbook.md#page-9) · [A 19–20](../playbooks/directing-playbook.md#page-19) · [B 6–12](../playbooks/directors-bible.md#page-6) · [B 26](../playbooks/directors-bible.md#page-26) · [D 14–15](../playbooks/direction-master.md#page-14) · [D 19–20](../playbooks/direction-master.md#page-19) · [D 40–45](../playbooks/direction-master.md#page-40)
 
 Begin with the information the viewer needs during this beat. Choose where the camera must stand to see it. Choose the field of view from that spot, then the focus and movement. Moving closer changes the apparent size of the near hand relative to the face. Changing focal length from the same spot changes framing. Record both the position and the lens target so a reverse can be matched.
 

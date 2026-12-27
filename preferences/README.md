@@ -1,6 +1,6 @@
 # Producer preferences
 
-Read the [approved choices](../docs/decisions.md) first. They cover references, timing, product coverage, authority, chain approval, retries, same-day decisions and vertical protection. Keep them in one place. Check the current project brief for explicit delivery requirements.
+Read the [approved choices](../docs/decisions.md) first. They cover references, timing, product coverage, authority, chain approval, retries, same-day decisions vertical protection, prompt order and provider refusals. Keep them in one place. Check the current project brief for explicit delivery requirements.
 
 For personal choices, an agent can read a local `private/<owner>/preferences.md` if present. This is a plain note read by the agent. The CLI does not insert instructions into a prompt. Leave unconfirmed fields empty. Record project-only decisions in the project folder.
 

@@ -3,7 +3,11 @@ name: prompt
 description: Prepare a single clip from a locked line ledger and a reviewed reference set.
 ---
 
+**Full source pages** · [D 1–6](../../playbooks/direction-master.md#page-1) · [D 11–24](../../playbooks/direction-master.md#page-11) · [D 25–34](../../playbooks/direction-master.md#page-25) · [D 40–45](../../playbooks/direction-master.md#page-40) · [D 56–61](../../playbooks/direction-master.md#page-56) · [T 1–8](../../playbooks/prompt-templates.md#page-1) · [C 4–6](../../playbooks/color.md#page-4) · [A 28–29](../../playbooks/directing-playbook.md#page-28) · [A 35–41](../../playbooks/directing-playbook.md#page-35) · [B 27–32](../../playbooks/directors-bible.md#page-27) · [Y 12–16](../../playbooks/case-decisions.md#page-12)
+
 # Generate the specification
+
+Use the [direction master JSON](../../playbooks/direction-master.md#page-43) for new cards. Place wardrobe immediately after style when applicable. The examples in the template pack and production reports retain their historical key order.
 
 Check the selected model and mode each project. Estimate dialogue at 2.5 words/s and narration at 2.2. Add non-overlapping action and natural sound at each end. Use measured performance when available. Split overloaded material at complete thought boundaries. Plan for about three seconds or more per generated shot, with short legible inserts. Do not pad an action with empty time.
 

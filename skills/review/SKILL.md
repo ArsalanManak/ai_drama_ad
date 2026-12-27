@@ -3,6 +3,8 @@ name: review
 description: Inspect a rendered take and prepare a traceable handoff before continuing.
 ---
 
+**Full source pages** · [D 2–6](../../playbooks/direction-master.md#page-2) · [D 22–34](../../playbooks/direction-master.md#page-22) · [D 39–40](../../playbooks/direction-master.md#page-39) · [D 45–58](../../playbooks/direction-master.md#page-45) · [A 38–41](../../playbooks/directing-playbook.md#page-38) · [B 28–30](../../playbooks/directors-bible.md#page-28) · [C 5–6](../../playbooks/color.md#page-5) · [T 8](../../playbooks/prompt-templates.md#page-8) · [X 5–13](../../playbooks/case-production-log.md#page-5) · [Y 7–16](../../playbooks/case-decisions.md#page-7)
+
 # Review the actual take
 
 Watch at real speed. Inspect a timestamped contact sheet, cuts, first and last usable frames, and a word-timed transcript. Compare the new opening with the selected previous end. Compare sharpness and face detail at a similar framing to the chain opener. The prompt records intent. The take establishes the state.
@@ -23,7 +25,7 @@ Record Ready, Needs revision or Blocked with a reason for each relevant check. R
 
 Locate the exact defect. Try a trim, edge crop on the edit only, color match, authorized sound repair or composite where it preserves performance. For an isolated broken shot, use a clean full frame of that take, regenerate only the affected interval with a second of extra material where supported, splice on the original cuts and match level. Recheck neighboring cuts. Keep affected references out of downstream jobs until repaired or explicitly flagged. Report all remaining problems, ignored takes and any skipped checks.
 
-If a provider refuses material, respect its decision, record the reason and request a compliant alternative when necessary. Keep model refusals separate from technical failures.
+If a provider refuses material, record its reason and pause that job. Ask the producer for a compliant alternative before resubmitting. Keep model refusals separate from technical failures.
 
 Use `python -m drama evaluate` for local evidence. Verify the reported boundaries and speech by eye and ear. Leave unchecked items open. See [Render checks](../../docs/production.md#inspect-a-render).
 

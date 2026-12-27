@@ -2,5 +2,6 @@
   "production": "routing/production.json",
   "strategy": "routing/strategy.json",
   "repair": "routing/repair.json",
-  "workflow": "routing/workflow.json"
+  "workflow": "routing/workflow.json",
+  "full": "routing/full.json"
 }

@@ -3,6 +3,8 @@ name: continuity
 description: Choose route A, B, C or D and determine what each clip borrows and waits for.
 ---
 
+**Full source pages** · [D 1–11](../../playbooks/direction-master.md#page-1) · [D 16–40](../../playbooks/direction-master.md#page-16) · [D 48–61](../../playbooks/direction-master.md#page-48) · [T 3–6](../../playbooks/prompt-templates.md#page-3) · [X 1–12](../../playbooks/case-production-log.md#page-1) · [Y 1–16](../../playbooks/case-decisions.md#page-1) · [A 28–29](../../playbooks/directing-playbook.md#page-28) · [B 27–28](../../playbooks/directors-bible.md#page-27) · [C 4](../../playbooks/color.md#page-4)
+
 # Continuity map
 
 Map every scene and part before opening a job. Use stable IDs in story order. Track actual dependencies across scene numbers. Start independent work together within available slots. Submit one job per clip. Wait to write a dependent prompt until you have reviewed the material it needs.

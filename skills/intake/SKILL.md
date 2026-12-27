@@ -3,6 +3,8 @@ name: intake
 description: Register a locked brief, production constraints and missing decisions before planning renders.
 ---
 
+**Full source pages** · [D 1–13](../../playbooks/direction-master.md#page-1) · [D 56–58](../../playbooks/direction-master.md#page-56) · [A 28–29](../../playbooks/directing-playbook.md#page-28) · [A 35–41](../../playbooks/directing-playbook.md#page-35) · [B 2](../../playbooks/directors-bible.md#page-2) · [B 26](../../playbooks/directors-bible.md#page-26) · [B 31–32](../../playbooks/directors-bible.md#page-31) · [C 1](../../playbooks/color.md#page-1) · [T 1](../../playbooks/prompt-templates.md#page-1) · [X 1–3](../../playbooks/case-production-log.md#page-1) · [Y 1–3](../../playbooks/case-decisions.md#page-1)
+
 # Project intake
 
 Read the complete script through the ending. Preserve an immutable private copy and a version identifier. Separate spoken text from staging directions. Assign stable line IDs, speakers, delivery modes and scene IDs. Keep an explicit link to each required visual beat. Record any proposed revision separately.
@@ -32,6 +34,6 @@ Make one versioned record with the following four parts. Give unresolved details
 
 A fictional brief says Jo speaks “You never stopped looking.” The following instruction has her set down the key. Keep the sentence as L2. Put the key placement in a separate visual entry linked to L2, with the right hand occupied before contact and empty afterward. The movement is never read aloud. If a later voice guide proposes a phonetic form, keep the original line for review and captions. Confirm any changed spoken form with the producer.
 
-Before releasing the packet, reconcile line counts, all required visuals, the final beat, every wardrobe transition and each explicit deliverable. List exactly what remains unknown. Use a pop-up for conflicts with the nine choices in workflow/decisions. Then prepare a beat ledger, color plan and dependency map. No render is implied by intake.
+Before releasing the packet, reconcile line counts, all required visuals, the final beat, every wardrobe transition and each explicit deliverable. List exactly what remains unknown. Use a pop-up for conflicts with the approved choices in workflow/decisions. Then prepare a beat ledger, color plan and dependency map. No render is implied by intake.
 
 Sources — D 7–13, 16–20, 56–58 · B 26, 31–32 · T 1–6

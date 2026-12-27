@@ -1,6 +1,6 @@
 # Producer decisions · 27 December 2026
 
-These nine choices govern the drama-ad workflow. They resolve conflicts for this repository. If new instructions conflict, present the exact choices and consequences in a pop-up and wait for the producer on that decision. Continue unaffected work. Record the answer and add a regression case.
+These eleven choices govern the drama-ad workflow. They resolve conflicts for this repository. If new instructions conflict, present the exact choices and consequences in a pop-up and wait for the producer on that decision. Continue unaffected work. Record the answer and add a regression case.
 
 | Decision | Sources | Effective behavior |
 | --- | --- | --- |
@@ -13,3 +13,5 @@ These nine choices govern the drama-ad workflow. They resolve conflicts for this
 | Retry budget | D 2, 6, 32, 47 | Two repairs total per clip after the original, restricted to failed shots. Then keep the best available take and disclose unresolved issues. |
 | Same day, new location | D 35–39 · Y 2 | Agent decides from actual dependencies. Record why the scene can use existing assets or which earlier visible result it needs. |
 | Vertical safe area | D 9, 44 · B 26 | Protect 15%–85% of height by default on 9:16. Honor an explicit delivery brief. |
+| Prompt key order | D 40–44 · T 2 · Y 14 | Use the [direction master order](../playbooks/direction-master.md#page-43). When wardrobe applies, it immediately follows style. Omit inapplicable fields while preserving the order of the others. |
+| Provider refusals | D 45 · review workflow | Record the provider's refusal and pause that job. Ask the producer for a compliant alternative before resubmitting. The historical discussion on page 45 is reference material only. |

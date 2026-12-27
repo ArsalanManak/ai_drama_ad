@@ -8,14 +8,16 @@ from . import tools
 
 from .plan import plan
 from .prompt import compile_prompt
-from .routing import index, read_json, source, topic
+from .routing import guide, index, read_json, source
 
 
 def main():
     cli = argparse.ArgumentParser(prog="python -m drama")
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("routes", help="List topic keys")
-    commands.add_parser("guide", help="Retrieve a single topic").add_argument("key")
+    reader = commands.add_parser("guide", help="Read a guide and its full supporting pages")
+    reader.add_argument("key")
+    reader.add_argument("--brief", action="store_true", help="Skip attached source pages")
     pages = commands.add_parser("source", help="Read pages of a private PDF with pdftotext")
     pages.add_argument("code")
     pages.add_argument("first", type=int)
@@ -34,7 +36,7 @@ def main():
         elif args.command == "source":
             print(source(args.code, args.first, args.last))
         elif args.command == "guide":
-            print(topic(args.key))
+            print(guide(args.key, args.brief))
         elif args.command not in ("plan", "prompt"):
             print(json.dumps(tools.execute(args), ensure_ascii=False,
                              indent=2, allow_nan=False))
